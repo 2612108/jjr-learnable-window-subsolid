@@ -45,6 +45,23 @@ def lidc():
         if si % 25 == 0: print(si, "/", len(scans), flush=True)
 
 
+def volume16(s):
+    """Same values as to16(resample(...)), one output slice at a time: the float64 copy of a whole scan made the training job stall."""
+    v = s.to_volume(verbose=False); v = v if v.dtype == np.int16 else v.astype(np.float32)
+    zs = np.asarray(s.slice_zvals, float); o = np.argsort(zs); z = zs[o]
+    z1 = np.arange(z[0], z[-1] + 1e-6, 1.0); idx = np.interp(z1, z, np.arange(len(z)))
+    out = np.empty(v.shape[:2] + (len(z1),), np.int16)
+    for k, t in enumerate(idx):
+        lo = int(np.floor(t)); hi = min(lo + 1, len(z) - 1); w = t - lo
+        out[:, :, k] = to16(v[:, :, o[lo]].astype(np.float32) * (1 - w) + v[:, :, o[hi]].astype(np.float32) * w)
+    return out
+
+
+def drop_cache(files):  # these files are not read again soon: leave the page cache to the training images
+    for f in files:
+        fd = os.open(f, os.O_RDONLY); os.fsync(fd); os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED); os.close(fd)
+
+
 def lidc_npy():  # RetinaNet 3D: every LIDC scan as an uncompressed int16 .npy (row, col, z 1-mm) for memory-mapped patch sampling
     np.int = int; np.float = float; np.bool = bool
     import configparser; configparser.SafeConfigParser = configparser.ConfigParser
@@ -56,9 +73,8 @@ def lidc_npy():  # RetinaNet 3D: every LIDC scan as an uncompressed int16 .npy (
     for si, s in enumerate(scans):
         out = f"{D}/vol_npy/{s.series_instance_uid}.npy"
         if os.path.exists(out): continue
-        v = s.to_volume(verbose=False).astype(np.float32); zs = np.asarray(s.slice_zvals, float); o = np.argsort(zs)
-        vol, _ = resample(v[:, :, o], zs[o]); del v
-        np.save(out[:-4] + ".tmp.npy", to16(vol)); os.replace(out[:-4] + ".tmp.npy", out)
+        vol = volume16(s); tmp = out[:-4] + ".tmp.npy"; np.save(tmp, vol); del vol
+        drop_cache([tmp] + glob.glob(s.get_path_to_dicom_files() + "/*.dcm")); os.replace(tmp, out)
         if si % 25 == 0: print(si, "/", len(scans), flush=True)
 
 
