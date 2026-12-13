@@ -11,13 +11,14 @@ WIN3 = [(-850.0, -350.0), (-1000.0, 400.0), (-160.0, 240.0)]
 ENC = {"A0": BANK, "A1": BANK, "A2": BANK, "A3": WIN3}
 
 
+_HU = np.arange(-1024, 3072, dtype=np.float32)  # every value the int16 stacks can hold (clipped in prep_hu.to16)
+LUT = {a: np.stack([np.round(np.clip((_HU - lo) / (hi - lo) * 255.0, 0, 255)) for lo, hi in w], -1).astype(np.uint8) for a, w in ENC.items()}
+
+
 def encode(stack, arm):
-    """(3, H, W) int16 HU -> (H, W, C) uint8, slice-major channels."""
-    s = stack.astype(np.float32); out = []
-    for k in range(s.shape[0]):
-        for lo, hi in ENC[arm]:
-            out.append(np.clip((s[k] - lo) / (hi - lo) * 255.0, 0, 255))
-    return np.round(np.stack(out, -1)).astype(np.uint8)
+    """(3, H, W) int16 HU -> (H, W, C) uint8, slice-major channels (lookup table; identical to the direct formula)."""
+    s, H, W = stack.shape
+    return np.take(LUT[arm], stack.transpose(1, 2, 0).astype(np.intp) + 1024, axis=0).reshape(H, W, -1)
 
 
 def n_channels(arm): return 3 * len(ENC[arm])
