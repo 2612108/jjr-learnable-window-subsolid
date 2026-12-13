@@ -42,8 +42,12 @@ class Trainer(DetectionTrainer):
 
     def get_model(self, cfg=None, weights=None, verbose=True):
         m = self.set_model_names_for_load(DetectionModel(cfg, nc=self.data["nc"], ch=3, verbose=False))
-        if weights: m.load(weights)
+        resumed = weights is not None and isinstance(weights.model[0], FE.FrontEnd)  # checkpoint of this study: layer 0 is already wrapped
+        if weights and not resumed: m.load(weights)
         m.model[0] = FE.FrontEnd(m.model[0], ARM); m.yaml["channels"] = FE.n_channels(ARM)
+        if resumed:  # wrap first, then load, so that layer 0 is restored too (found 13/12: the old order reset it)
+            m.load(weights); a, b = m.state_dict(), weights.float().state_dict()
+            assert a.keys() == b.keys() and all(a[k].equal(b[k]) for k in b), "resume did not restore every tensor"
         return m
 
 

@@ -121,3 +121,10 @@ About 11 runs × 6 h on one RTX 3060 (12 GB), plus inference: about 4 days. One 
   - A1 − A0 subsolid sensitivity by vessel contact (tertiles) and by pleural contact (yes/no), on NLST;
   - share of tubular false positives per arm.
 - All thresholds above are fixed here, before any detector output exists.
+
+---
+## Operational note (13 December 2026, 19:00 UTC; no change to any endpoint or setting)
+- The memory guard stopped YOLO11n A0 seed 0 in epoch 72 on a swap reading, with 11.8 GB of RAM still available. The guard rule now looks at available RAM and memory stall, not at swap alone.
+- The run continues from the checkpoint of epoch 71 (weights, EMA, optimizer, early-stopping state). As usual in ultralytics, the live weights restart from the EMA weights, and the random-number state is not restored.
+- Before continuing, a check showed that the earlier resume code would have reset the first convolution. It was corrected, and `src/test_resume.py` confirms that all 501 tensors are restored. No earlier run had been resumed from a saved epoch.
+- The paper will state that this run was resumed once.

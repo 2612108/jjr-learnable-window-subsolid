@@ -1,8 +1,11 @@
 """Memory guard for the bài 15 jobs: stops them before the machine runs out of memory (it froze on 13/12/2026).
 Reads /proc every 3 s in one small process. Touches ONLY jobs whose working directory is ~/paper15 and whose script is listed
 below; never any other program.
-  level 1: available RAM < 5 GB or swap used > 2.5 GB -> stop the CT preparation job
-  level 2: available RAM < 2.5 GB or swap used > 3.2 GB (two readings in a row) -> stop the queue and its training/detection job
+  level 1: available RAM < 5 GB, or swap used > 2.5 GB with available < 8 GB, or memory stall > 20% -> stop the CT preparation job
+  level 2: available RAM < 2.5 GB, or swap used > 3.2 GB with available < 5 GB (two readings in a row), or memory stall > 40% for 30 s
+           -> stop the queue and its training/detection job
+Memory stall = "full avg10" of /proc/pressure/memory, the direct sign of a machine about to freeze. Swap alone is not a danger sign:
+on 13/12 18:56 the old rule (swap > 3.2 GB) stopped a healthy run with 11.8 GB available.
 After level 2 the queue is restarted (it resumes from last.pt) once > 12 GB has been available for 5 min; at most 2 restarts, then it stays off.
 usage: python3 src/mem_guard.py [--dry]   (--dry: print readings and matching jobs, then exit)"""
 import os, sys, time, signal, subprocess
@@ -28,6 +31,10 @@ def mem():
     return round(m["MemAvailable"], 1), round(m["SwapTotal"] - m["SwapFree"], 1)
 
 
+def stall():
+    return float(open("/proc/pressure/memory").read().split("full avg10=")[1].split()[0])
+
+
 def say(t):
     with open(LOG, "a") as f: f.write(f"{time.strftime('%F %T')} {t}\n")
 
@@ -46,12 +53,13 @@ def stop(names, why):
 
 
 def main():
-    say(f"guard started, available/swap GB = {mem()}"); bad = restarts = n = 0; ok_since = None; halted = False
+    say(f"guard started, available/swap GB = {mem()}"); bad = restarts = n = hot = 0; ok_since = None; halted = False
     while True:
-        a, s = mem()
-        if a < 5 or s > 2.5: stop(PREP, f"level 1 (available {a}, swap {s} GB)")
-        bad = bad + 1 if (a < 2.5 or s > 3.2) else 0
-        if bad >= 2 and stop(GPU, f"level 2 (available {a}, swap {s} GB)"): halted = True; ok_since = None; bad = 0
+        a, s = mem(); p = stall(); st = f"(available {a}, swap {s} GB, stall {p}%)"
+        if a < 5 or (s > 2.5 and a < 8) or p > 20: stop(PREP, f"level 1 {st}")
+        bad = bad + 1 if (a < 2.5 or (s > 3.2 and a < 5)) else 0
+        hot = hot + 1 if p > 40 else 0
+        if (bad >= 2 or hot >= 10) and stop(GPU, f"level 2 {st}"): halted = True; ok_since = None; bad = hot = 0
         if halted and restarts < 2:
             ok_since = (ok_since or time.time()) if a > 12 else None
             if ok_since and time.time() - ok_since > 300 and not jobs(GPU):
@@ -59,7 +67,7 @@ def main():
                                  stderr=subprocess.STDOUT, start_new_session=True)
                 restarts += 1; halted = False; say(f"queue restarted ({restarts}/2)")
         n += 1
-        if n % 200 == 0: say(f"ok: available {a} GB, swap {s} GB")
+        if n % 200 == 0: say(f"ok: available {a} GB, swap {s} GB, stall {p}%")
         time.sleep(3)
 
 
