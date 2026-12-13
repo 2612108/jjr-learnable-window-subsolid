@@ -128,3 +128,4 @@ About 11 runs × 6 h on one RTX 3060 (12 GB), plus inference: about 4 days. One 
 - The run continues from the checkpoint of epoch 71 (weights, EMA, optimizer, early-stopping state). As usual in ultralytics, the live weights restart from the EMA weights, and the random-number state is not restored.
 - Before continuing, a check showed that the earlier resume code would have reset the first convolution. It was corrected, and `src/test_resume.py` confirms that all 501 tensors are restored. No earlier run had been resumed from a saved epoch.
 - The paper will state that this run was resumed once.
+- Addendum (13 December 2026, 20:40 UTC): A0 seed 0 stopped early at epoch 86 (patience 30). Its best-on-validation checkpoint is epoch 56, saved before the interruption at epoch 71. The resumed part therefore did not change the model that is evaluated.
