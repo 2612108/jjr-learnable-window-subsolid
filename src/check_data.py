@@ -12,7 +12,7 @@ def npz(f):
     try:
         z = np.load(f); v = z["vol"]; float(z["z0"]); float(z["spacing"]); return None if v.dtype == np.int16 and v.ndim == 3 and v.any() else f
     except Exception as e: return f"{f} {e!r}"[:200]
-for name, pat, fn, w in (("stacks", "stacks/*/*.npy", npy, 8), ("vol_npy", "vol_npy/*.npy", npy, 4), ("vol", "vol/*.npz", npz, 4), ("vol_nlst501", "vol_nlst501/*.npz", npz, 4)):
+for name, pat, fn, w in (("stacks", "stacks/*/*.npy", npy, 8), ("vol_npy", "vol_npy/*.npy", npy, 4), ("vol", "vol/*.npz", npz, 1), ("vol_nlst501", "vol_nlst501/*.npz", npz, 1)):
     fs = sorted(glob.glob(f"{D}/{pat}"))
     with ThreadPoolExecutor(w) as ex: bad = [b for b in ex.map(fn, fs) if b]
     print(name, len(fs), "bad", len(bad), bad[:10], flush=True)

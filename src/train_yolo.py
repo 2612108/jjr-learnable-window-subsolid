@@ -16,15 +16,30 @@ WEIGHTS = {"11n": "yolo11n.pt", "26n": "yolo26n.pt"}
 ARM = os.environ.get("P15_ARM", "A0")
 
 
-def _load_source(self, i):  # replaces PNG decoding: HU stack of the same image name, encoded for the arm
-    f = Path(self.im_files[i]); split = f.parent.name
-    return FE.encode(np.load(f"{ST}/{split}/{f.stem}.npy"), ARM)
+def _load_source(self, i):  # replaces PNG decoding: raw int16 HU stack (H, W, 3) of the same image name; this is what the mosaic buffer keeps
+    f = Path(self.im_files[i]); st = np.load(f"{ST}/{f.parent.name}/{f.stem}.npy")
+    assert st.shape == (3, 512, 512), (f.stem, st.shape)  # = imgsz, so load_image never resizes
+    return st.transpose(1, 2, 0)
+
+
+_load_image = udata.YOLODataset.load_image
+
+
+def load_image(self, *a, **k):  # encode for the arm only when an image is used: buffer is 4x smaller than with 24-channel images
+    im, hw0, hw = _load_image(self, *a, **k); return FE.encode(im.transpose(2, 0, 1), ARM), hw0, hw
 
 
 udata.YOLODataset._load_source = _load_source
+udata.YOLODataset.load_image = load_image
 
 
 class Trainer(DetectionTrainer):
+    def get_dataloader(self, dataset_path, batch_size=16, rank=0, mode="train"):  # few validation workers: 64 x 24-channel batches are ~400 MB each
+        w = self.args.workers
+        if mode != "train": self.args.workers = 1  # ultralytics doubles it
+        try: return super().get_dataloader(dataset_path, batch_size, rank, mode)
+        finally: self.args.workers = w
+
     def get_model(self, cfg=None, weights=None, verbose=True):
         m = self.set_model_names_for_load(DetectionModel(cfg, nc=self.data["nc"], ch=3, verbose=False))
         if weights: m.load(weights)
