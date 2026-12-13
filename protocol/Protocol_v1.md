@@ -87,3 +87,21 @@ Working title: "Learning the intensity window for subsolid lung nodule detection
 
 ## 10. Planned compute
 About 11 runs × 6 h on one RTX 3060 (12 GB), plus inference: about 4 days. One GPU job at a time.
+
+---
+## Amendment 1 (13 December 2026, BEFORE any training; user decisions of the same day)
+1. **Arm A3, fixed hand-picked multi-window (YOLO11n, seeds 0–2).**
+   - Input: per slice 3 fixed windows, (−850, −350), (−1000, 400) and (−160, 240) HU, each mapped linearly to 0–255. 2.5D gives 9 channels.
+   - Adapter: learnable 1 × 1 convolution 9 → 3, initialized so that its output equals the lung-window channels (A0). Trained with the detector.
+   - A3 vs A2 tests hand-picked windows against the fine window bank, with the same learnable mixing. A3 vs A0 is a secondary contrast.
+2. **Non-YOLO detector: MONAI RetinaNet 3D** (monai 1.6.0, Apache-2.0; ResNet backbone + FPN, as in the MONAI LUNA16 detection tutorial).
+   - Arms: A0 (lung window, 1 channel) and A1 (bank of 8 windows, 1 × 1 × 1 adapter 8 → 1 initialized at 1/8, learnable). Seed 0.
+   - Same LIDC split, same 1-mm volumes, boxes from the reference nodules (center and mean diameter).
+   - The training patch size and batch are chosen in a memory-only smoke test on training scans and are identical for both arms. The epoch budget is fixed before training, in a dated note in this file.
+   - Inference covers the whole volume (sliding window). Scoring, hit rule and operating point are as in section 6.
+   - A1 vs A0 subsolid and solid sensitivity on NLST: secondary endpoint (replication in another detector family).
+3. **Order of runs:**
+   - YOLO11n seed 0: A0, A1, A2, A3.
+   - RetinaNet: A0, A1.
+   - YOLO11n seeds 1–2: A0–A3.
+   - YOLO26n: A0, A1.
