@@ -105,3 +105,19 @@ About 11 runs × 6 h on one RTX 3060 (12 GB), plus inference: about 4 days. One 
    - RetinaNet: A0, A1.
    - YOLO11n seeds 1–2: A0–A3.
    - YOLO26n: A0, A1.
+
+---
+## Amendment 2 (13 December 2026, BEFORE any training; user decision of the same day)
+**Descriptive secondary analysis: vessel and pleural context (no new training arm).**
+- Tool: multiscale Frangi vesselness, skimage.filters.frangi.
+  - Settings: black_ridges=False; sigmas 1.0, 1.5, 2.0 and 2.5 voxels on the 1-mm volumes; default alpha = beta = 0.5.
+  - Input: HU clipped to −1000..300.
+  - Computed in a 48-mm cube around each reference nodule and each false-positive candidate. Never used as a model input.
+- Per reference nodule:
+  - **vessel contact** = maximum vesselness in a shell from r to r + 3 mm, where r = half the mean diameter;
+  - **pleural contact** = lung-mask boundary within r + 2 mm. Lung mask: HU < −400, largest two connected components, holes filled.
+- Per false-positive candidate at the 1 FP/scan operating point: **tubular** = vesselness at the candidate centre ≥ the median vesselness at reference-nodule centres.
+- Descriptive outputs, no hypothesis tests beyond paired bootstrap CIs:
+  - A1 − A0 subsolid sensitivity by vessel contact (tertiles) and by pleural contact (yes/no), on NLST;
+  - share of tubular false positives per arm.
+- All thresholds above are fixed here, before any detector output exists.
