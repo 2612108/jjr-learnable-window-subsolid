@@ -1,0 +1,89 @@
+# Protocol v1: learnable intensity windowing for ground-glass and part-solid nodule detection on chest CT
+
+Status: written 13 December 2026, BEFORE any model of this study is trained. Changes after this commit are dated amendments.
+Working title: "Learning the intensity window for subsolid lung nodule detection: a prespecified paired comparison on external screening CT."
+
+## 1. Background and gap
+- Detectors and malignancy models perform worse on subsolid (ground-glass, part-solid) than solid nodules. Our previous audits found this (unpublished group work, not cited until published). Clinical CAD studies report the same.
+- Every CT detector we know of uses one fixed intensity window, usually a lung window of about −1000 to 400 HU, compressed to 8 bits. Ground-glass attenuation (about −800 to −300 HU) then falls into a narrow band of gray levels.
+- Learnable intensity windowing exists for brain and abdominal CT (CIBM 2025). No nodule or ground-glass study was found (novelty scans in ~/ggn_ideas, 13/12/2026).
+
+## 2. Question and hypotheses
+- **Q:** Does letting the detector learn its own intensity transfer function raise sensitivity for subsolid nodules at a fixed false-positive rate, without lowering sensitivity for solid nodules?
+- **H1 (primary):** On the external NLST set, arm A1 (learnable per-slice transfer function) has higher subsolid sensitivity than arm A0 (fixed lung window) at the operating point, with the same detector (YOLO11n).
+- **H2 (key secondary, safety):** A1 is non-inferior to A0 for solid nodules, with a margin of −0.03 in sensitivity.
+
+## 3. Data (all public; participant-level splits)
+- **Development:** LIDC-IDRI. Identical to the earlier detector study:
+  - same scans (slice thickness ≤ 2.5 mm);
+  - same reference nodules (≥ 3 of 4 readers, ≥ 3 mm);
+  - same participant split (seed 13: 629 training, 89 validation, 179 test scans);
+  - same 1-mm resampled volumes (~/paper13/data/vol).
+- **Primary external test:** LIDC-annot-NLST501 (TCIA, CC BY 4.0, doi:10.7937/Y2DX-E334). 492 available series and 1,612 reference nodules (≥ 2 readers, ≥ 3 mm), as before (~/paper13/data/vol_nlst501).
+  - **Nodule type** = median of the readers' 3-level texture ratings (tl_texture: GGO/non-solid = 1, part-solid/mixed = 2, solid = 3), taken from the TCIA annotations table and linked to each reference nodule by finding_id, volume and a 10-mm centroid rule.
+  - Median ≤ 1.5 is nonsolid, 2 is part-solid, 2.5–3 is solid. A median of exactly 2.5 counts as solid (conservative).
+  - Subsolid = nonsolid + part-solid. Data gate (13/12/2026): 1,154 solid, 365 part-solid, 91 nonsolid, 2 unknown.
+- **Secondary test:** LIDC-IDRI test set (237 nodules, 36 subsolid by median LIDC texture rating: 1–2 nonsolid, 3–4 part-solid, 5 solid).
+- **Limitation, stated in advance:** reader texture agreement in NLST501 is low (Krippendorff's alpha 0.228, per the data documentation). A sensitivity analysis uses only nodules where ≥ 75% of readers agree on subsolid vs solid.
+
+## 4. Input encoding (identical for all arms)
+- **Window bank.** For each axial 1-mm slice, the HU range −1000 to 400 is split into K = 8 contiguous windows of 175 HU. Each window is mapped linearly to 0–255 and clipped. Values below −1000 HU give 0 in all channels; values above 400 HU give 255 in all channels.
+- **Input tensor.** 2.5D, with slices at z − 2, z and z + 2 mm. That gives 24 channels of 512 × 512, built on the fly from the stored volumes (no images written).
+- **Why the bank works.** The mean of the 8 bank channels of one slice equals the fixed lung window exactly. So a front-end with weights 1/8 reproduces the baseline.
+- **Front-end adapter.** Placed before the unchanged COCO-pretrained detector, it maps 24 → 3 channels:
+  - **A0, fixed lung window (baseline):** grouped 1 × 1 convolution with weights fixed at 1/8 per slice and bias 0. Not trainable.
+  - **A1, learnable per-slice transfer function (primary):** the same grouped 1 × 1 convolution, shared across the 3 slices (8 weights + 1 bias), initialized at A0 and trained with the detector. Because each channel is a clipped ramp, the output is a learnable piecewise-linear intensity transfer function of HU.
+  - **A2, learnable cross-slice mixing (secondary):** an unconstrained 1 × 1 convolution, 24 → 3 (72 weights + 3 biases), initialized at A0 and trained.
+- **Augmentation.** HSV color augmentation is switched off for all arms, because it is meaningless on bank channels. All other settings follow the earlier recipe.
+
+## 5. Detectors and training
+- **Primary detector:** YOLO11n (best validation CPM in the earlier study).
+- **Secondary detector:** YOLO26n (newest version).
+- **Library:** ultralytics 8.4.231. Same recipe for all arms:
+  - 100 epochs, image size 512, batch 32, default optimizer;
+  - mosaic off in the last 10 epochs;
+  - patience 30 on validation fitness.
+- **Training images:** the same positive slices plus an equal number of random nodule-free slices as before (same lists).
+- **Runs:**
+  - YOLO11n: A0, A1, A2 × seeds 0, 1, 2 (9 runs).
+  - YOLO26n: A0, A1 × seed 0 (2 runs).
+  - Order: seed 0 of every arm first, then seeds 1 and 2.
+- **Checkpoint:** the best-on-validation checkpoint (ultralytics best.pt). No test set is used for any choice.
+
+## 6. Inference, linking and scoring (unchanged from the earlier study)
+- Whole-volume inference with confidence ≥ 0.01.
+- 3D linking with the gap-tolerant rule, plus the unit test.
+- Candidate center = confidence-weighted centroid; score = maximum confidence.
+- **Hit:** candidate center within the nodule radius (LUNA16 rule). Irrelevant findings count neither as hits nor as false positives.
+- **Operating point:** score threshold giving 1 false positive per scan on the LIDC validation set, separately for each run. Applied unchanged to both test sets.
+
+## 7. Endpoints
+- **Primary:** difference in subsolid sensitivity at the operating point, A1 minus A0, YOLO11n, on NLST.
+  - For each arm, a nodule's detection is averaged over the 3 seeds, giving a per-nodule detection fraction.
+  - Sensitivity = mean of these fractions over subsolid reference nodules.
+  - 95% CI from 10,000 participant-level paired bootstrap resamples.
+  - **H1 is supported if the lower CI bound is > 0 and H2 holds.**
+- **H2:** solid sensitivity difference, A1 minus A0 (same method). Non-inferior if the lower CI bound is > −0.03.
+- **Secondary:**
+  1. A2 vs A0 and A2 vs A1 (same method).
+  2. Same contrasts on the LIDC test set.
+  3. Nonsolid-only and part-solid-only subgroups; size bins 3–<6, 6–<10, 10–<20 and ≥ 20 mm.
+  4. CPM (7 FROC points) per arm, with bootstrap CI; FP/scan realized at the operating point.
+  5. YOLO26n replication of A1 vs A0 (seed 0).
+  6. Size-adjusted model: logistic GEE of detection on arm × subsolid + log diameter, participant clusters (statsmodels).
+  7. The learned transfer functions (A1), plotted per seed with the HU bands of ground-glass and solid tissue.
+  8. Sensitivity analysis restricted to nodules with high reader agreement on type (≥ 75%).
+- **Descriptive:** parameters, GFLOPs, training time per epoch, inference time per scan measured in one controlled run on the same GPU.
+
+## 8. Statistics and multiplicity
+- One primary hypothesis (H1 with the H2 condition). Secondary contrasts are reported with 95% CIs and are not used for claims.
+- A bootstrap resamples participants and keeps all their nodules.
+
+## 9. Deviations and reporting
+- Any change is logged as a dated amendment before the affected analysis.
+- All results are reported, including negative ones.
+- No manual tuning per arm.
+- The test sets are evaluated once, after all runs of an arm are finished.
+
+## 10. Planned compute
+About 11 runs × 6 h on one RTX 3060 (12 GB), plus inference: about 4 days. One GPU job at a time.

@@ -1,0 +1,12 @@
+{
+ "nlst501_lesions": 3291,
+ "reference": 1612,
+ "ref_by_reader_type": {
+  "solid": 1154,
+  "partsolid": 365,
+  "nonsolid": 91,
+  "unknown": 2
+ },
+ "ref_subsolid": 456,
+ "median_texture_tie_note": "median of 3-level reader texture; 1.5/2.5 cut"
+}
