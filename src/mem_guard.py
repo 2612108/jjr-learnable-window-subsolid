@@ -1,7 +1,7 @@
 """Memory guard for the bài 15 jobs: stops them before the machine runs out of memory (it froze on 13/12/2026).
 Reads /proc every 3 s in one small process. Touches ONLY jobs whose working directory is ~/paper15 and whose script is listed
 below; never any other program.
-  level 1: available RAM < 5 GB, or swap used > 2.5 GB with available < 8 GB, or memory stall > 20% -> stop the CT preparation job
+  level 1: available RAM < 5 GB, or swap used > 2.5 GB with available < 8 GB, or memory stall > 20% for 30 s -> stop the CT preparation job
   level 2: available RAM < 2.5 GB, or swap used > 3.2 GB with available < 5 GB (two readings in a row), or memory stall > 40% for 30 s
            -> stop the queue and its training/detection job
 Memory stall = "full avg10" of /proc/pressure/memory, the direct sign of a machine about to freeze. Swap alone is not a danger sign:
@@ -53,10 +53,11 @@ def stop(names, why):
 
 
 def main():
-    say(f"guard started, available/swap GB = {mem()}"); bad = restarts = n = hot = 0; ok_since = None; halted = False
+    say(f"guard started, available/swap GB = {mem()}"); bad = restarts = n = hot = warm = 0; ok_since = None; halted = False
     while True:
         a, s = mem(); p = stall(); st = f"(available {a}, swap {s} GB, stall {p}%)"
-        if a < 5 or (s > 2.5 and a < 8) or p > 20: stop(PREP, f"level 1 {st}")
+        warm = warm + 1 if p > 20 else 0  # a few seconds of stall at job start is normal
+        if a < 5 or (s > 2.5 and a < 8) or warm >= 10: stop(PREP, f"level 1 {st}")
         bad = bad + 1 if (a < 2.5 or (s > 3.2 and a < 5)) else 0
         hot = hot + 1 if p > 40 else 0
         if (bad >= 2 or hot >= 10) and stop(GPU, f"level 2 {st}"): halted = True; ok_since = None; bad = hot = 0
