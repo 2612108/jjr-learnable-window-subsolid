@@ -55,14 +55,14 @@ def nodules(split):
 
 
 class Patches(torch.utils.data.Dataset):
-    def __init__(self, arm, pr, pz, n, seed):
-        self.arm, self.pr, self.pz, self.n = arm, pr, pz, n; self.N, S = nodules("train"); self.scans = list(S.index)
+    def __init__(self, arm, pr, pz, n, seed, start=0):
+        self.start = start; self.arm, self.pr, self.pz, self.n = arm, pr, pz, n; self.N, S = nodules("train"); self.scans = list(S.index)
         self.g = {s: g for s, g in self.N.groupby("scan")}; self.seed = seed
 
-    def __len__(self): return self.n
+    def __len__(self): return self.n - self.start
 
     def __getitem__(self, i):
-        rng = np.random.default_rng(self.seed * 10_000_000 + i)
+        rng = np.random.default_rng(self.seed * 10_000_000 + i + self.start)  # start > 0 after a resume: same patch order
         if rng.random() < 0.5 and len(self.N):  # positive patch: a random reference nodule inside, jittered
             r = self.N.iloc[rng.integers(len(self.N))]; sid = r.scan; c = np.array([r.row, r.col, r.zi])
             c = c + rng.uniform(-0.3, 0.3, 3) * np.array([self.pr, self.pr, self.pz])
@@ -88,13 +88,21 @@ class Patches(torch.utils.data.Dataset):
 def train(arm, seed, iters, pr=128, pz=64, batch=4, smoke=False):
     torch.manual_seed(seed); np.random.seed(seed)
     det = build(arm).cuda(); det.train()
-    ds = Patches(arm, pr, pz, iters * batch, seed)
+    name = f"{arm}_retina_s{seed}"; out = f"{H}/runs/{name}"; last = f"{out}/last.pt"; it0 = 0; log = []; t_prev = 0.0; ck = None
+    if not smoke:
+        os.makedirs(out, exist_ok=True)
+        if os.path.exists(last): ck = torch.load(last, map_location="cpu", weights_only=False); it0 = ck["it"]
+    ds = Patches(arm, pr, pz, iters * batch, seed, it0 * batch)
     dl = torch.utils.data.DataLoader(ds, batch_size=batch, shuffle=False, num_workers=6, collate_fn=lambda z: tuple(zip(*z)), persistent_workers=True)
     opt = torch.optim.SGD(det.network.parameters(), lr=1e-2, momentum=0.9, weight_decay=3e-5, nesterov=True)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-2, total_steps=iters, pct_start=0.05)
-    scaler = torch.amp.GradScaler(); name = f"{arm}_retina_s{seed}"; out = f"{H}/runs/{name}"; os.makedirs(out, exist_ok=True)
-    t0 = time.time(); log = []; torch.cuda.reset_peak_memory_stats()
-    for it, (xs, ts) in enumerate(dl):
+    scaler = torch.amp.GradScaler()
+    if ck:
+        assert ck["cfg"] == [iters, pr, pz, batch], "settings differ from the checkpoint"
+        det.network.load_state_dict(ck["net"]); opt.load_state_dict(ck["opt"]); sched.load_state_dict(ck["sched"]); scaler.load_state_dict(ck["scaler"])
+        log = ck["log"]; t_prev = ck["t"]; print("resumed at iteration", it0, flush=True); del ck
+    t0 = time.time() - t_prev; torch.cuda.reset_peak_memory_stats()
+    for it, (xs, ts) in enumerate(dl, it0):
         xs = [x.cuda(non_blocking=True) for x in xs]; ts = [{k: v.cuda() for k, v in t.items()} for t in ts]
         with torch.autocast("cuda", dtype=torch.float16):
             L = det(xs, ts); loss = L[det.cls_key] + L[det.box_reg_key]
@@ -104,20 +112,23 @@ def train(arm, seed, iters, pr=128, pz=64, batch=4, smoke=False):
             print(log[-1], flush=True)
         if smoke and it >= 30:
             print(json.dumps(dict(peak_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2), s_per_it=round((time.time() - t0) / (it + 1), 3)))); return
+        if not smoke and (it + 1) % 1000 == 0:
+            torch.save(dict(net=det.network.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), scaler=scaler.state_dict(), it=it + 1,
+                            t=time.time() - t0, log=log, cfg=[iters, pr, pz, batch]), last + ".tmp"); os.replace(last + ".tmp", last)
     torch.save(det.network.state_dict(), f"{out}/final.pt")
     json.dump(dict(arm=arm, seed=seed, iters=iters, patch=[pr, pr, pz], batch=batch, train_s=round(time.time() - t0), log=log), open(f"{out}/run_info.json", "w"), indent=1)
 
 
-def detect(arm, seed, set_):
+def detect(arm, seed, set_, limit=0):
     det = build(arm); name = f"{arm}_retina_s{seed}"
     det.network.load_state_dict(torch.load(f"{H}/runs/{name}/final.pt", map_location="cpu")); det = det.cuda().eval()
     det.set_sliding_window_inferer(roi_size=[256, 256, 128], sw_batch_size=1, overlap=0.25, mode="constant", padding_mode="constant",
-                                   cval=0.0, device="cpu", progress=False, cache_roi_weight_map=True)
+                                   cval=0.0, sw_device="cuda", device="cpu", progress=False, cache_roi_weight_map=True)
     if set_.startswith("lidc"):
         S = pd.read_csv(f"{P13}/meta/scans.csv"); S = S[S.split == set_.split("_")[1]]; items = [(r.scan, f"{D}/vol/{r.scan}.npz") for r in S.itertuples()]
     else:
         S = pd.read_csv(f"{P13}/meta/nlst501_scans.csv"); S = S[S.ok]; items = [(r.series, f"{D}/vol_nlst501/{r.series}.npz") for r in S.itertuples()]
-    rows = []
+    rows = []; items = items[: limit or None]
     for si, (sid, f) in enumerate(items):
         z = np.load(f); x = encode(z["vol"], arm); sp = float(z["spacing"]); z0 = float(z["z0"])
         with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16):
@@ -135,4 +146,4 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "smoke": train(a[1], 0, 40, *(int(v) for v in a[2:5]), smoke=True) if len(a) > 2 else train(a[1], 0, 40, smoke=True)
     elif a[0] == "train": train(a[1], int(a[2]), int(a[3]), *(int(v) for v in a[4:7]))
-    else: detect(a[1], int(a[2]), a[3])
+    else: detect(a[1], int(a[2]), a[3], int(a[4]) if len(a) > 4 else 0)

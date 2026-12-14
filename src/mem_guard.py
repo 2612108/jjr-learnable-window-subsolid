@@ -11,7 +11,7 @@ usage: python3 src/mem_guard.py [--dry]   (--dry: print readings and matching jo
 import os, sys, time, signal, subprocess
 H = os.path.expanduser("~/paper15"); LOG = f"{H}/logs/mem_guard.log"
 PREP = ("src/prep_hu.py", "src/run_npy_lowmem.sh", "src/check_data.py")
-GPU = ("src/queue1.sh", "src/train_yolo.py", "src/detect.py", "src/train_retina.py")
+GPU = ("src/queue1.sh", "src/queue2.sh", "src/train_yolo.py", "src/detect.py", "src/train_retina.py")
 
 
 def jobs(names):
@@ -64,7 +64,7 @@ def main():
         if halted and restarts < 2:
             ok_since = (ok_since or time.time()) if a > 12 else None
             if ok_since and time.time() - ok_since > 300 and not jobs(GPU):
-                subprocess.Popen(["sh", "src/queue1.sh"], cwd=H, stdin=subprocess.DEVNULL, stdout=open(f"{H}/logs/queue1.out", "a"),
+                subprocess.Popen(["sh", "src/queue2.sh"], cwd=H, stdin=subprocess.DEVNULL, stdout=open(f"{H}/logs/queue2.out", "a"),
                                  stderr=subprocess.STDOUT, start_new_session=True)
                 restarts += 1; halted = False; say(f"queue restarted ({restarts}/2)")
         n += 1
