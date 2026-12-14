@@ -2,7 +2,7 @@
 Reads /proc every 3 s in one small process. Touches ONLY jobs whose working directory is ~/paper15 and whose script is listed
 below; never any other program.
   level 1: available RAM < 5 GB, or swap used > 2.5 GB with available < 8 GB, or memory stall > 20% for 30 s -> stop the CT preparation job
-  level 2: available RAM < 2.5 GB, or swap used > 3.2 GB with available < 5 GB (two readings in a row), or memory stall > 40% for 30 s
+  level 2: available RAM < 2.5 GB, or swap used > 3.2 GB with available < 5 GB (two readings in a row), or memory stall > 40% for 30 s with available < 6 GB
            -> stop the queue and its training/detection job
 Memory stall = "full avg10" of /proc/pressure/memory, the direct sign of a machine about to freeze. Swap alone is not a danger sign:
 on 13/12 18:56 the old rule (swap > 3.2 GB) stopped a healthy run with 11.8 GB available.
@@ -59,7 +59,7 @@ def main():
         warm = warm + 1 if p > 20 else 0  # a few seconds of stall at job start is normal
         if a < 5 or (s > 2.5 and a < 8) or warm >= 10: stop(PREP, f"level 1 {st}")
         bad = bad + 1 if (a < 2.5 or (s > 3.2 and a < 5)) else 0
-        hot = hot + 1 if p > 40 else 0
+        hot = hot + 1 if (p > 40 and a < 6) else 0  # 14/12: a disk-wide search gave 86% with 13 GB available, no danger
         if (bad >= 2 or hot >= 10) and stop(GPU, f"level 2 {st}"): halted = True; ok_since = None; bad = hot = 0
         if halted and restarts < 2:
             ok_since = (ok_since or time.time()) if a > 12 else None
