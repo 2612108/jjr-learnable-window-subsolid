@@ -130,3 +130,4 @@ About 11 runs × 6 h on one RTX 3060 (12 GB), plus inference: about 4 days. One 
 - The paper will state that this run was resumed once.
 - Addendum (13 December 2026, 20:40 UTC): A0 seed 0 stopped early at epoch 86 (patience 30). Its best-on-validation checkpoint is epoch 56, saved before the interruption at epoch 71. The resumed part therefore did not change the model that is evaluated.
 - Addendum (14 December 2026, 00:55 UTC): the guard also stopped YOLO11n A1 seed 0 in epoch 32 (disk stall caused by a file search; 13 GB of RAM available). It continues from the checkpoint of epoch 31, with all 501 tensors checked. The guard now needs low available RAM as well. Any arm that was resumed will be listed in the paper.
+- 14 December 2026, 01:00 UTC: training paused at epoch 31 of A1 seed 0 for scheduling reasons (another manuscript has a deadline). No result was inspected for this decision. It will continue from the same checkpoint.
