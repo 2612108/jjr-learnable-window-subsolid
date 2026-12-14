@@ -133,7 +133,7 @@ About 11 runs × 6 h on one RTX 3060 (12 GB), plus inference: about 4 days. One 
 - 14 December 2026, 01:00 UTC: training paused at epoch 31 of A1 seed 0 for scheduling reasons (another manuscript has a deadline). No result was inspected for this decision. It will continue from the same checkpoint.
 
 ---
-## RetinaNet settings (14 December 2026, 23:00 UTC; fixed BEFORE any RetinaNet training, as required by Amendment 1)
+## RetinaNet settings (14 December 2026, 22:50 UTC; fixed BEFORE any RetinaNet training, as required by Amendment 1)
 - YOLO11n seed 0 is finished for A0-A3. Only slice-level LIDC validation metrics printed by the training program have been seen. No whole-volume sensitivity was computed for any arm on any set.
 - Memory and timing test on training scans (A1, the larger arm): patches of 128 x 128 x 64 voxels with batch 4 use 4.8 GB and 0.95 s per iteration; 160 x 160 x 80 with batch 4 uses 9.1 GB and 1.84 s; 192 x 192 x 96 with batch 2 uses 7.9 GB.
 - **Fixed for both arms:** patch 128 x 128 x 64, batch 4, 40,000 iterations (160,000 patches), about half of the patches centred near a reference nodule, random flips, SGD with a one-cycle learning rate (maximum 0.01), training from scratch, seed 0. The final weights are used; there is no checkpoint selection.
