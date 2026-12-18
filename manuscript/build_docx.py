@@ -197,12 +197,12 @@ def tables():
     for a in ("A0", "A1", "A2", "A3"):
         rs = [De[f"{a}_11n_s{s}"] for s in (0, 1, 2)]; assert len({r["params_total"] for r in rs}) == 1
         ep = [r["epochs_run"] for r in rs]; sp = [r["s_per_epoch_median"] for r in rs]
-        rows.append([ARMNAME[f"{a}_11n"], n_(rs[0]["params_total"]), n_(rs[0]["params_adapter_trainable"]), f"{rs[0]['gflops']:.4f}",
+        rows.append([ARMNAME[f"{a}_11n"], n_(rs[0]["params_total"]), n_(rs[0]["params_adapter_trainable"]), f"{rs[0]['gflops']:,.2f}",
                      f"{min(ep)}–{max(ep)} epochs", f"{min(sp):.0f}–{max(sp):.0f} s per epoch"])
     rows.append(["*RetinaNet 3D*", "", "", "", "", ""])
     for a in ("A0", "A1"):
         r = De[f"{a}_retina_s0"]
-        rows.append([ARMNAME[f"{a}_retina"], n_(r["params_total"]), n_(r["params_adapter_trainable"]), f"{r['gflops']:.0f}", f"{n_(r['iterations'])} iterations",
+        rows.append([ARMNAME[f"{a}_retina"], n_(r["params_total"]), n_(r["params_adapter_trainable"]), f"{r['gflops']:,.2f}", f"{n_(r['iterations'])} iterations",
                      f"{r['s_per_1000_iterations']:.0f} s per 1,000 iterations"])
     rows.append(["*YOLO26n*", "", "", "", "", ""]); rows.append(["A0 and A1", "[[YOLO26N: descriptive]]", "", "", "", ""])
     T.append(("**Table 4** Model size, computation and training time", rows, [3.6, 2.2, 2.2, 1.6, 2.6, 3.2],

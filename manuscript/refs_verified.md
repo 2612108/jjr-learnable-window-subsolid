@@ -52,4 +52,5 @@ Notes:
 - Ref 2 (Ashizawa) and ref 9 (Fukumoto): online-first in JJR; Crossref holds no volume/pages, so the JJR DOI-only format is used.
 - Ref 1: Crossref lists the group author 'The National Lung Screening Trial Research Team'.
 - Ref 29: issued 2020 in print (online 2018), as in Crossref.
-- Software without a citable DOI paper (ultralytics 8.4.231, MONAI 1.6.0, PyTorch) is named with versions in the text, not in the reference list.
+- Software without a citable DOI paper (MONAI 1.6.0, PyTorch) is named with versions in the text, not in the reference list.
+- Ref 28 (revision 19/12): Redmon 2016 (YOLOv1) replaced by Jocher G, Qiu J, Chaurasia A. Ultralytics YOLO, version 8.4.231 [software]. Zenodo. 2026. doi: 10.5281/zenodo.24988863 (verified via the Zenodo API 18/12: version v8.4.231, published 2026-12-09; concept DOI 10.5281/zenodo.10983460).
