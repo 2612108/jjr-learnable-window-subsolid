@@ -6,3 +6,4 @@ runs/
 logs/
 __pycache__/
 manuscript/out/
+results/amend2_cache/
