@@ -405,40 +405,46 @@ STYLE = {"A0_11n": (OKABE["black"], "o", "-"), "A1_11n": (OKABE["verm"], "s", "-
 NAME = {"11n": "YOLO11n", "retina": "RetinaNet 3D", "26n": "YOLO26n"}
 
 
+def _tint(c, a=0.25):  # opaque blend with white (identical in PDF, EPS and TIFF; EPS has no transparency)
+    import matplotlib.colors as mc; return tuple(1 - a + a * v for v in mc.to_rgb(c))
+
+
 def figures(froc_curves, tf, res):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    os.makedirs(FIG, exist_ok=True); plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans"})
-    fig, axs = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True)
-    for ax, s, title in zip(axs, ("nlst501", "lidc_test"), ("a", "b")):  # JJR: no titles inside figures; panel letters only (datasets named in the caption)
+    import figstyle as FS  # JJR: Arial/Liberation Sans 8-10 pt at 174 mm, no in-figure titles, panel letters a, b
+    os.makedirs(FIG, exist_ok=True); FS.apply(8)
+    fig, axs = plt.subplots(2, 1, figsize=(FS.W_IN, 5.3), sharex=True)
+    for ax, s, title in zip(axs, ("nlst501", "lidc_test"), ("a", "b")):  # datasets named in the caption
         for k, pts in froc_curves.get(s, {}).items():
             col, mk, ls = STYLE[k]; a, d = k.split("_")
             lab = f"{a} {NAME[d]}" + (" (3 seeds)" if d == "11n" else " (seed 0)") + f", CPM {res['cpm'][s]['per_arm'][k]['cpm']:.3f}"
-            ax.plot(FPS, pts, ls=ls, marker=mk, color=col, lw=1.6, ms=6, mec="black" if col == OKABE["yellow"] else col, label=lab)
-        ax.set_xscale("log", base=2); ax.set_xticks(FPS); ax.set_xticklabels(["1/8", "1/4", "1/2", "1", "2", "4", "8"])
-        ax.axvline(1, color="0.6", lw=0.8, ls="-."); ax.set_xlabel("False positives per scan"); ax.set_title(title, loc="left", fontweight="bold"); ax.grid(alpha=0.3)
-        ax.legend(fontsize=7.5, loc="lower right", frameon=True)
-    axs[0].set_ylabel("Sensitivity (all reference nodules)")
-    fig.tight_layout()
+            ax.plot(FPS, pts, ls=ls, marker=mk, color=col, lw=1.2, ms=4.5, mec="black" if col == OKABE["yellow"] else col, label=lab)
+        ax.set_xscale("log", base=2); ax.set_xticks(FPS); ax.set_xticklabels(["1/8", "1/4", "1/2", "1", "2", "4", "8"]); ax.minorticks_off()
+        ax.axvline(1, color="0.45", lw=0.8, ls="-."); ax.grid(color="0.82"); FS.panel_label(ax, title)
+        ax.set_ylabel("Sensitivity\n(all reference nodules)")
+        ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=False, handlelength=2.6, borderaxespad=0)
+    axs[1].set_xlabel("False positives per scan")
+    fig.tight_layout(h_pad=1.6)
     for ext in ("png", "pdf"): fig.savefig(f"{FIG}/froc_per_arm.{ext}", dpi=300)
     plt.close(fig)
     if not tf: return
     lo, hi, K = -1000.0, 400.0, 8; step = (hi - lo) / K; bank = [(lo + i * step, lo + (i + 1) * step) for i in range(K)]
     hu = np.linspace(-1100, 500, 641); ramps = np.stack([np.clip((hu - a) / (b - a), 0, 1) for a, b in bank], 0)
-    fig, ax = plt.subplots(figsize=(6.6, 4.4))
-    ax.axvspan(-800, -300, color=OKABE["sky"], alpha=0.25, hatch="//", ec=OKABE["blue"], lw=0, label="Ground glass, -800 to -300 HU")
-    ax.axvspan(-100, 100, color=OKABE["orange"], alpha=0.25, hatch="\\\\", ec=OKABE["verm"], lw=0, label="Solid soft tissue, -100 to 100 HU")
-    ax.plot(hu, np.clip((hu + 1000) / 1400, 0, 1), color=OKABE["black"], lw=2, ls="-", label="A0 fixed lung window (= A1 at start)")
+    fig, ax = plt.subplots(figsize=(FS.W_IN, 4.1))
+    ax.axvspan(-800, -300, fc=_tint(OKABE["sky"]), hatch="//", ec=OKABE["blue"], lw=0, label="Ground glass, -800 to -300 HU")
+    ax.axvspan(-100, 100, fc=_tint(OKABE["orange"]), hatch="\\\\", ec=OKABE["verm"], lw=0, label="Solid soft tissue, -100 to 100 HU")
+    ax.plot(hu, np.clip((hu + 1000) / 1400, 0, 1), color=OKABE["black"], lw=1.8, ls="-", label="A0 fixed lung window (= A1 at start)")
     sty = [(OKABE["verm"], "--", "o"), (OKABE["blue"], "-.", "s"), (OKABE["green"], ":", "^")]
     yolo = [r for r in sorted(tf) if "_11n_" in r]
     for (col, ls, mk), r in zip(sty, yolo):
         y = (np.array(tf[r]["w"])[:, None] * ramps).sum(0) + tf[r]["b"]
-        ax.plot(hu, y, color=col, ls=ls, lw=1.8, marker=mk, markevery=40, ms=5, label=f"A1 YOLO11n seed {r[-1]}")
+        ax.plot(hu, y, color=col, ls=ls, lw=1.5, marker=mk, markevery=40, ms=4.5, label=f"A1 YOLO11n seed {r[-1]}")
     for r in sorted(tf):
         if "retina" in r:
             y = (np.array(tf[r]["w"])[:, None] * ramps).sum(0) + tf[r]["b"]
-            ax.plot(hu, y, color=OKABE["purple"], ls=(0, (5, 1, 1, 1, 1, 1)), lw=1.6, marker="P", markevery=40, ms=5, label="A1 RetinaNet 3D seed 0")
-    ax.set_xlabel("CT number (HU)"); ax.set_ylabel("Adapter output (input of the pretrained first layer)")
-    ax.grid(alpha=0.3); ax.legend(fontsize=7.5, loc="best")  # JJR: no in-figure title
+            ax.plot(hu, y, color=OKABE["purple"], ls=(0, (5, 1, 1, 1, 1, 1)), lw=1.4, marker="P", markevery=40, ms=4.5, label="A1 RetinaNet 3D seed 0")
+    ax.set_xlabel("CT number (HU)"); ax.set_ylabel("Adapter output\n(input of the pretrained first layer)")
+    ax.grid(color="0.82"); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, frameon=False, handlelength=3.2)  # JJR: no in-figure title
     fig.tight_layout()
     for ext in ("png", "pdf"): fig.savefig(f"{FIG}/a1_transfer_functions.{ext}", dpi=300)
     plt.close(fig)

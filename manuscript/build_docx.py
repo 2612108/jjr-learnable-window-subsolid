@@ -2,7 +2,7 @@
 Builds out/Manuscript_JJR.docx straight from draft_v1.md (text) and results/analysis.json (Tables 1-4), following COMPLIANCE_JJR.md:
   - Times New Roman 10 pt, A4, double spacing; real Word tables; native OMML equations (eqs_p15.py), numbered (1)-(6).
   - Order, each on a new page: title page -> abstract -> text (Introduction ... Conclusion) -> Declarations -> References
-    -> Tables 1-4 (one per page) -> figure captions -> Figs 1-4 (one per page).
+    -> Tables 1-4 (one per page) -> figure captions -> Figs 1-5 (one per page).
   - Section 1 (title page, abstract) has no page number; section 2 starts at the Introduction with page 1. The only Word field in the
     file is the PAGE field in the section-2 footer (JJR asks for automatic page numbers); no REF/SEQ/TOC fields, citations are plain text.
   - [[...]] placeholders stay visible, highlighted yellow.
@@ -296,11 +296,11 @@ def build():
     for cap, rows, widths, notes, bold_rows in tables():
         page_break(d); para(d, cap, keep=True, spacing=1.0, after=4); table(d, rows, widths, notes, bold_rows=bold_rows)
     # ---- figure captions, then figures
-    caps = figure_captions(); assert sorted(caps) == [1, 2, 3, 4], caps
+    caps = figure_captions(); assert sorted(caps) == [1, 2, 3, 4, 5], caps
     page_break(d); heading(d, "Figure captions", 1)
     for k in sorted(caps): para(d, caps[k], after=6)
     for k in sorted(caps):
-        page_break(d); para(d, f"**Fig. {k}**", keep=True, spacing=1.0, after=4)
+        fp = para(d, f"**Fig. {k}**", keep=True, spacing=1.0, after=4); fp.paragraph_format.page_break_before = True  # no empty break paragraph (it can spill onto a blank page)
         f = f"{OUT}/Fig{k}.tif"; png = f"{OUT}/.fig{k}_embed.png"
         from PIL import Image
         im = Image.open(f); im.thumbnail((3000, 3000)); im.save(png)  # embedded preview (300 dpi at 16 cm); full-resolution files are separate

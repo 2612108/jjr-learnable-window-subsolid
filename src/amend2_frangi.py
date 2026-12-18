@@ -223,29 +223,33 @@ def main():
 
 def figure(ST, TUB):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    O = A.OKABE
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.6), gridspec_kw=dict(width_ratios=[1.15, 1]))
+    import figstyle as FS  # JJR: Arial/Liberation Sans 8-10 pt at 174 mm, panel letters a, b, no in-figure titles
+    import matplotlib.patheffects as pe
+    FS.apply(8); O = A.OKABE
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(FS.W_IN, 5.6), gridspec_kw=dict(height_ratios=[1, 1.1]))
     keys = list(ST); sty = [(O["black"], "o"), (O["blue"], "s"), (O["sky"], "^"), (O["green"], "D"), (O["verm"], "v"), (O["orange"], "P")]
     for i, k in enumerate(keys):
         d = ST[k]; y = len(keys) - 1 - i; col, mk = sty[i]
-        a1.errorbar(d["est"] * 100, y, xerr=[[(d["est"] - d["ci"][0]) * 100], [(d["ci"][1] - d["est"]) * 100]], fmt=mk, color=col, ms=8,
-                    mec="black", capsize=4, lw=1.6)
+        a1.errorbar(d["est"] * 100, y, xerr=[[(d["est"] - d["ci"][0]) * 100], [(d["ci"][1] - d["est"]) * 100]], fmt=mk, color=col, ms=6,
+                    mec="black", mew=0.6, capsize=3, lw=1.2)
     a1.set_yticks(range(len(keys))[::-1]); a1.set_yticklabels([f"{k.split(' (')[0]}  (n={ST[k]['n']})" for k in keys])
-    a1.axvline(0, color="0.4", lw=1, ls="--"); a1.set_xlabel("A1 - A0 subsolid sensitivity, percentage points (95% CI)")
-    a1.set_title("a", loc="left", fontsize=11, fontweight="bold"); a1.grid(axis="x", alpha=0.3)
+    a1.axvline(0, color="0.4", lw=0.8, ls="--"); a1.set_xlabel("A1 - A0 subsolid sensitivity, percentage points (95% CI)")
+    a1.set_ylim(-0.6, len(keys) - 0.4); a1.grid(axis="x", color="0.82")
     names = list(TUB); hat = ["", "//", "\\\\", "xx", "..", "oo", "--", "++"]
     cols = [A.STYLE.get(n, (O["black"], "o", "-"))[0] for n in names]
     sh = [TUB[n]["share"] * 100 for n in names]
     err = [[(TUB[n]["share"] - TUB[n]["ci"][0]) * 100 for n in names], [(TUB[n]["ci"][1] - TUB[n]["share"]) * 100 for n in names]]
-    bars = a2.bar(range(len(names)), sh, color=cols, edgecolor="black", yerr=err, capsize=4, alpha=0.9)
+    bars = a2.bar(range(len(names)), sh, width=0.6, color=cols, edgecolor="black", linewidth=0.6, yerr=err, capsize=3,
+                  error_kw=dict(lw=0.9, path_effects=[pe.Stroke(linewidth=2.4, foreground="white"), pe.Normal()]))
     for b, h_ in zip(bars, hat): b.set_hatch(h_)
     for i, n in enumerate(names):
-        a2.text(i, err[1][i] + sh[i] + 1, f"{TUB[n]['n_tubular']}/{TUB[n]['n_fp']}", ha="center", fontsize=8)
-    a2.set_xticks(range(len(names))); a2.set_xticklabels([n.replace("_11n", "\n11n").replace("_retina", "\nRetina") for n in names], fontsize=9)
+        a2.text(i, err[1][i] + sh[i] + 1.5, f"{TUB[n]['n_tubular']}/{TUB[n]['n_fp']}", ha="center", fontsize=8)
+    a2.set_xticks(range(len(names))); a2.set_xticklabels([n.replace("_11n", "\nYOLO11n").replace("_retina", "\nRetinaNet 3D") for n in names])
     a2.set_xlabel("Arm (YOLO11n: seeds 0-2 pooled; RetinaNet 3D: seed 0)")
-    a2.set_ylabel("Tubular false positives, % (95% CI)"); a2.set_ylim(0, 100)
-    a2.set_title("b", loc="left", fontsize=11, fontweight="bold"); a2.grid(axis="y", alpha=0.3)
-    fig.tight_layout()
+    a2.set_ylabel("Tubular false positives,\n% (95% CI)"); a2.set_ylim(0, 100)
+    a2.grid(axis="y", color="0.82")
+    fig.tight_layout(h_pad=1.8, rect=(0.02, 0, 1, 0.975))
+    for ax, t in ((a1, "a"), (a2, "b")): fig.text(0.005, ax.get_position().y1 + 0.01, t, fontsize=10, fontweight="bold", va="bottom")
     for ext in ("png", "pdf"): fig.savefig(f"{FIG}/amend2.{ext}", dpi=300)
     plt.close(fig)
 

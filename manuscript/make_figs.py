@@ -1,6 +1,8 @@
-"""Bài 15 (JJR): redraw Figs 2-4 from the saved results JSON (no analysis rerun) with the unchanged plotting functions of
+"""Bài 15 (JJR): redraw Figs 2-5 from the saved results JSON (no analysis rerun) with the unchanged plotting functions of
 src/analysis.py (figures) and src/amend2_frangi.py (figure), whose in-figure titles were replaced by panel letters for JJR.
-Also exports the submission files out/Fig1..Fig4 (.tif RGB 600 dpi, LZW; vector .pdf and .eps) and grayscale previews (scratch).
+Fig 5 (example detections) is drawn by src/fig_examples.py from the saved candidate files; Fig 1 by src/fig_workflow.py.
+All figures are 174 mm wide with Arial/Liberation Sans 8-10 pt (src/figstyle.py).
+Also exports the submission files out/Fig1..Fig5 (.tif RGB 600 dpi, LZW; vector .pdf and .eps) and grayscale previews (scratch).
 usage: PYTHONPATH=<folder with pymupdf> ~/paper_fm/venv/bin/python manuscript/make_figs.py [gray_preview_dir]"""
 import os, sys, json, shutil
 import matplotlib; matplotlib.use("Agg")
@@ -30,6 +32,8 @@ mfig.Figure.tight_layout = tight
 A.figures(froc, tf, res)
 mfig.Figure.tight_layout = orig_tight
 CUR["n"] = 4; B.figure(am["strata"], am["tubular_fp"])
+import fig_examples as X
+CUR["n"] = 5; _thr = X.thresholds(); _pick, _C, _ = X.select(_thr); X.draw(_pick, _C, _thr, A.FIG)
 
 # Fig 1 (workflow, drawn by src/fig_workflow.py): vector PDF copied; TIFF/EPS rendered from the PDF at 600 dpi
 import fitz
@@ -39,7 +43,7 @@ pg = fitz.open(f"{OUT}/Fig1.pdf")[0]; pix = pg.get_pixmap(dpi=600, alpha=False)
 im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples); im.save(f"{OUT}/Fig1.tif", compression="tiff_lzw", dpi=(600, 600))
 print("Fig1", im.size, f"{pg.rect.width / 72 * 25.4:.0f} x {pg.rect.height / 72 * 25.4:.0f} mm")
 
-for n in range(1, 5):
+for n in range(1, 6):
     im = Image.open(f"{OUT}/Fig{n}.tif")
     if im.mode != "RGB": im = im.convert("RGB"); im.save(f"{OUT}/Fig{n}.tif", compression="tiff_lzw", dpi=(600, 600))  # JJR: RGB
     im = Image.open(f"{OUT}/Fig{n}.tif"); print(f"Fig{n}.tif", im.mode, im.size, im.info.get("dpi"))
