@@ -7,7 +7,7 @@
 > - Single-blind review: no anonymization.
 > - Headings: Introduction, Materials and methods, Results, Discussion; the Conclusion is a subheading at the end of the Discussion (3 heading levels at most).
 >
-> **Open placeholders:** `[[YOLO26N: ...]]` (Results, Replications; and the rows of Tables 2–4; protocol secondary 5, still training), `[[TIMING]]` (inference time per scan, not yet measured), `[[ORCID of corresponding author]]`, `[[WORDCOUNT]]`, `[[REPO URL]]`, `[[CRediT roles]]`. Do not submit while any placeholder remains.
+> **Open placeholders:** `[[YOLO26N: ...]]` (Results, Replications; and the rows of Tables 2–4; protocol secondary 5, still training), `[[TIMING]]` (inference time per scan, not yet measured), `[[WORDCOUNT]]`, `[[REPO URL]]`, `[[CRediT roles]]`. Do not submit while any placeholder remains.
 >
 > **Number source:** every result is copied from `results/analysis_summary.md` / `analysis.json` (primary analysis, generated 2026-12-18 15:47) and `results/amend2_summary.md` / `amend2.json` (Amendment 2, generated 2026-12-18 19:56). Numbers taken from other sources are listed under "Notes for the authors" at the end of this file.
 
@@ -27,7 +27,7 @@
 
 **Corresponding author:** Thanh-Nghia Nguyen, nghiant@hcmute.edu.vn
 
-**ORCID:** Quang-Tuyen Lai 0009-0003-9898-9696; Thanh-Nghia Nguyen [[ORCID of corresponding author]]
+**ORCID:** Quang-Tuyen Lai 0009-0003-9898-9696; Thanh-Nghia Nguyen 0000-0001-7366-2257
 
 **Manuscript type:** Original article
 

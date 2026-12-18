@@ -409,13 +409,13 @@ def figures(froc_curves, tf, res):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     os.makedirs(FIG, exist_ok=True); plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans"})
     fig, axs = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True)
-    for ax, s, title in zip(axs, ("nlst501", "lidc_test"), ("NLST501 (external)", "LIDC-IDRI test")):
+    for ax, s, title in zip(axs, ("nlst501", "lidc_test"), ("a", "b")):  # JJR: no titles inside figures; panel letters only (datasets named in the caption)
         for k, pts in froc_curves.get(s, {}).items():
             col, mk, ls = STYLE[k]; a, d = k.split("_")
             lab = f"{a} {NAME[d]}" + (" (3 seeds)" if d == "11n" else " (seed 0)") + f", CPM {res['cpm'][s]['per_arm'][k]['cpm']:.3f}"
             ax.plot(FPS, pts, ls=ls, marker=mk, color=col, lw=1.6, ms=6, mec="black" if col == OKABE["yellow"] else col, label=lab)
         ax.set_xscale("log", base=2); ax.set_xticks(FPS); ax.set_xticklabels(["1/8", "1/4", "1/2", "1", "2", "4", "8"])
-        ax.axvline(1, color="0.6", lw=0.8, ls="-."); ax.set_xlabel("False positives per scan"); ax.set_title(title); ax.grid(alpha=0.3)
+        ax.axvline(1, color="0.6", lw=0.8, ls="-."); ax.set_xlabel("False positives per scan"); ax.set_title(title, loc="left", fontweight="bold"); ax.grid(alpha=0.3)
         ax.legend(fontsize=7.5, loc="lower right", frameon=True)
     axs[0].set_ylabel("Sensitivity (all reference nodules)")
     fig.tight_layout()
@@ -438,7 +438,7 @@ def figures(froc_curves, tf, res):
             y = (np.array(tf[r]["w"])[:, None] * ramps).sum(0) + tf[r]["b"]
             ax.plot(hu, y, color=OKABE["purple"], ls=(0, (5, 1, 1, 1, 1, 1)), lw=1.6, marker="P", markevery=40, ms=5, label="A1 RetinaNet 3D seed 0")
     ax.set_xlabel("CT number (HU)"); ax.set_ylabel("Adapter output (input of the pretrained first layer)")
-    ax.set_title("Learned A1 intensity transfer functions"); ax.grid(alpha=0.3); ax.legend(fontsize=7.5, loc="best")
+    ax.grid(alpha=0.3); ax.legend(fontsize=7.5, loc="best")  # JJR: no in-figure title
     fig.tight_layout()
     for ext in ("png", "pdf"): fig.savefig(f"{FIG}/a1_transfer_functions.{ext}", dpi=300)
     plt.close(fig)

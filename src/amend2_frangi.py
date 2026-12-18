@@ -232,7 +232,7 @@ def figure(ST, TUB):
                     mec="black", capsize=4, lw=1.6)
     a1.set_yticks(range(len(keys))[::-1]); a1.set_yticklabels([f"{k.split(' (')[0]}  (n={ST[k]['n']})" for k in keys])
     a1.axvline(0, color="0.4", lw=1, ls="--"); a1.set_xlabel("A1 - A0 subsolid sensitivity, percentage points (95% CI)")
-    a1.set_title("a) NLST501, YOLO11n, seeds 0-2 averaged", loc="left", fontsize=10); a1.grid(axis="x", alpha=0.3)
+    a1.set_title("a", loc="left", fontsize=11, fontweight="bold"); a1.grid(axis="x", alpha=0.3)
     names = list(TUB); hat = ["", "//", "\\\\", "xx", "..", "oo", "--", "++"]
     cols = [A.STYLE.get(n, (O["black"], "o", "-"))[0] for n in names]
     sh = [TUB[n]["share"] * 100 for n in names]
@@ -244,7 +244,7 @@ def figure(ST, TUB):
     a2.set_xticks(range(len(names))); a2.set_xticklabels([n.replace("_11n", "\n11n").replace("_retina", "\nRetina") for n in names], fontsize=9)
     a2.set_xlabel("Arm (YOLO11n: seeds 0-2 pooled; RetinaNet 3D: seed 0)")
     a2.set_ylabel("Tubular false positives, % (95% CI)"); a2.set_ylim(0, 100)
-    a2.set_title("b) Share of tubular FPs at 1 FP/scan (NLST501)", loc="left", fontsize=10); a2.grid(axis="y", alpha=0.3)
+    a2.set_title("b", loc="left", fontsize=11, fontweight="bold"); a2.grid(axis="y", alpha=0.3)
     fig.tight_layout()
     for ext in ("png", "pdf"): fig.savefig(f"{FIG}/amend2.{ext}", dpi=300)
     plt.close(fig)
