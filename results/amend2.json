@@ -1,0 +1,346 @@
+{
+ "protocol": "protocol/Protocol_v1.md Amendment 2",
+ "generated": "2026-12-18T19:56:06",
+ "settings": {
+  "sigmas": [
+   1.0,
+   1.5,
+   2.0,
+   2.5
+  ],
+  "alpha": 0.5,
+  "beta": 0.5,
+  "gamma": null,
+  "black_ridges": false,
+  "hu_clip": [
+   -1000,
+   300
+  ],
+  "cube_mm": 48.0,
+  "shell_mm": 3.0,
+  "pleura_mm": 2.0,
+  "lung_hu": -400,
+  "version": 1
+ },
+ "n_boot": 10000,
+ "bootstrap_seed": 15,
+ "runs": [
+  "A0_11n_s0",
+  "A1_11n_s0",
+  "A2_11n_s0",
+  "A3_11n_s0",
+  "A0_11n_s1",
+  "A1_11n_s1",
+  "A2_11n_s1",
+  "A3_11n_s1",
+  "A0_11n_s2",
+  "A1_11n_s2",
+  "A2_11n_s2",
+  "A3_11n_s2",
+  "A0_retina_s0",
+  "A1_retina_s0"
+ ],
+ "primary_check": {
+  "n": 456,
+  "est": -0.0132,
+  "ci": [
+   -0.0352,
+   0.0086
+  ],
+  "sens_A1": 0.3501,
+  "sens_A0": 0.3633,
+  "analysis_json": {
+   "n": 456,
+   "est": -0.0132,
+   "ci": [
+    -0.0352,
+    0.0086
+   ]
+  },
+  "reproduced": true
+ },
+ "median_vesselness_ref_centres": {
+  "value": 0.08904831171898951,
+  "n": 1612,
+  "set": "nlst501 reference nodules (all types)"
+ },
+ "vessel_contact_tertile_cuts": {
+  "q1": 0.13208567346725877,
+  "q2": 0.25696640035527707,
+  "n_subsolid": 456
+ },
+ "vessel_contact_by_type": {
+  "nonsolid": {
+   "n": 91,
+   "median": 0.1868
+  },
+  "partsolid": {
+   "n": 365,
+   "median": 0.1825
+  },
+  "solid": {
+   "n": 1154,
+   "median": 0.2644
+  },
+  "unknown": {
+   "n": 2,
+   "median": 0.396
+  }
+ },
+ "pleural_contact_share": {
+  "nonsolid": 0.3077,
+  "partsolid": 0.3534,
+  "solid": 0.4107,
+  "unknown": 0.5
+ },
+ "strata": {
+  "all subsolid": {
+   "n": 456,
+   "est": -0.0132,
+   "ci": [
+    -0.0352,
+    0.0086
+   ],
+   "sens_A1": 0.3501,
+   "sens_A0": 0.3633
+  },
+  "vessel contact T1 (<= 0.1321)": {
+   "n": 152,
+   "est": -0.0175,
+   "ci": [
+    -0.049,
+    0.0141
+   ],
+   "sens_A1": 0.1798,
+   "sens_A0": 0.1974
+  },
+  "vessel contact T2 (0.1321-0.2570]": {
+   "n": 152,
+   "est": -0.0175,
+   "ci": [
+    -0.0571,
+    0.0217
+   ],
+   "sens_A1": 0.3224,
+   "sens_A0": 0.3399
+  },
+  "vessel contact T3 (> 0.2570)": {
+   "n": 152,
+   "est": -0.0044,
+   "ci": [
+    -0.0434,
+    0.0377
+   ],
+   "sens_A1": 0.5482,
+   "sens_A0": 0.5526
+  },
+  "pleural contact yes": {
+   "n": 157,
+   "est": -0.0021,
+   "ci": [
+    -0.0436,
+    0.037
+   ],
+   "sens_A1": 0.2845,
+   "sens_A0": 0.2866
+  },
+  "pleural contact no": {
+   "n": 299,
+   "est": -0.019,
+   "ci": [
+    -0.0438,
+    0.0072
+   ],
+   "sens_A1": 0.3846,
+   "sens_A0": 0.4036
+  }
+ },
+ "tubular_fp": {
+  "A0_11n": {
+   "runs": [
+    "A0_11n_s0",
+    "A0_11n_s1",
+    "A0_11n_s2"
+   ],
+   "n_fp": 1272,
+   "n_tubular": 534,
+   "share": 0.4198,
+   "ci": [
+    0.2864,
+    0.5391
+   ],
+   "fp_per_scan": 0.8618,
+   "per_seed": {
+    "A0_11n_s0": {
+     "n_fp": 468,
+     "n_tubular": 181,
+     "share": 0.3868
+    },
+    "A0_11n_s1": {
+     "n_fp": 410,
+     "n_tubular": 188,
+     "share": 0.4585
+    },
+    "A0_11n_s2": {
+     "n_fp": 394,
+     "n_tubular": 165,
+     "share": 0.4188
+    }
+   }
+  },
+  "A1_11n": {
+   "runs": [
+    "A1_11n_s0",
+    "A1_11n_s1",
+    "A1_11n_s2"
+   ],
+   "n_fp": 1218,
+   "n_tubular": 526,
+   "share": 0.4319,
+   "ci": [
+    0.3125,
+    0.5427
+   ],
+   "fp_per_scan": 0.8252,
+   "per_seed": {
+    "A1_11n_s0": {
+     "n_fp": 376,
+     "n_tubular": 134,
+     "share": 0.3564
+    },
+    "A1_11n_s1": {
+     "n_fp": 431,
+     "n_tubular": 220,
+     "share": 0.5104
+    },
+    "A1_11n_s2": {
+     "n_fp": 411,
+     "n_tubular": 172,
+     "share": 0.4185
+    }
+   }
+  },
+  "A2_11n": {
+   "runs": [
+    "A2_11n_s0",
+    "A2_11n_s1",
+    "A2_11n_s2"
+   ],
+   "n_fp": 1479,
+   "n_tubular": 645,
+   "share": 0.4361,
+   "ci": [
+    0.3288,
+    0.5359
+   ],
+   "fp_per_scan": 1.002,
+   "per_seed": {
+    "A2_11n_s0": {
+     "n_fp": 502,
+     "n_tubular": 209,
+     "share": 0.4163
+    },
+    "A2_11n_s1": {
+     "n_fp": 510,
+     "n_tubular": 240,
+     "share": 0.4706
+    },
+    "A2_11n_s2": {
+     "n_fp": 467,
+     "n_tubular": 196,
+     "share": 0.4197
+    }
+   }
+  },
+  "A3_11n": {
+   "runs": [
+    "A3_11n_s0",
+    "A3_11n_s1",
+    "A3_11n_s2"
+   ],
+   "n_fp": 1410,
+   "n_tubular": 567,
+   "share": 0.4021,
+   "ci": [
+    0.2794,
+    0.5146
+   ],
+   "fp_per_scan": 0.9553,
+   "per_seed": {
+    "A3_11n_s0": {
+     "n_fp": 485,
+     "n_tubular": 192,
+     "share": 0.3959
+    },
+    "A3_11n_s1": {
+     "n_fp": 494,
+     "n_tubular": 199,
+     "share": 0.4028
+    },
+    "A3_11n_s2": {
+     "n_fp": 431,
+     "n_tubular": 176,
+     "share": 0.4084
+    }
+   }
+  },
+  "A0_retina": {
+   "runs": [
+    "A0_retina_s0"
+   ],
+   "n_fp": 330,
+   "n_tubular": 143,
+   "share": 0.4333,
+   "ci": [
+    0.3333,
+    0.5356
+   ],
+   "fp_per_scan": 0.6707,
+   "per_seed": {
+    "A0_retina_s0": {
+     "n_fp": 330,
+     "n_tubular": 143,
+     "share": 0.4333
+    }
+   }
+  },
+  "A1_retina": {
+   "runs": [
+    "A1_retina_s0"
+   ],
+   "n_fp": 413,
+   "n_tubular": 187,
+   "share": 0.4528,
+   "ci": [
+    0.3655,
+    0.5377
+   ],
+   "fp_per_scan": 0.8394,
+   "per_seed": {
+    "A1_retina_s0": {
+     "n_fp": 413,
+     "n_tubular": 187,
+     "share": 0.4528
+    }
+   }
+  }
+ },
+ "runtime_s": {
+  "total": 34.1,
+  "image_stage": 34.0,
+  "worker_compute_sum": 0.0
+ },
+ "notes": [
+  "Voxel grid: the stored NLST '1-mm volumes' (src/prep_hu.py) are 1 mm along z and keep the native in-plane pixel spacing (about 0.6-0.8 mm). Literal reading: Frangi runs on this stored grid, sigmas in voxels as written (no extra resampling); the 48-mm cube, the r..r+3 mm shell and the r+2 mm pleural distance are physical (mm) using the stored spacing. Index mapping as in src/detect.py: voxel = (row, col, z_mm - z0).",
+  "Frangi: skimage 0.23 frangi(image, sigmas, alpha=0.5, beta=0.5, gamma=None, black_ridges=False, mode='reflect') on the float HU cube; gamma=None is skimage's default (set per cube from the Hessian norm), so vesselness is cube-relative, as the default implies.",
+  "Cube: centred on the nearest voxel to the nodule/candidate centre; where the cube runs past the volume edge it is truncated (no padding).",
+  "Vesselness at a centre = value at the nearest voxel. Shell = voxels with r <= distance <= r + 3 mm from the (sub-voxel) centre.",
+  "Lung mask: built on the whole volume (not the cube), because the protocol defines it as a lung mask. HU < -400; components (3D, 6-connectivity) touching the in-plane volume border are outside air and are excluded before the largest two components are kept (needed for 'largest two' to be lungs; z faces are not excluded because the lungs may touch the first/last slice). Holes filled slice by slice (axial 2D): a 3D fill cannot fill vessels, which connect through the hilum to the mediastinum, so every vessel-attached nodule would touch the 'boundary'. Pleural contact = distance from the centre to the mask boundary <= r + 2 mm (0 if the centre is outside the mask).",
+  "Median for the 'tubular' rule: NLST501 reference nodules (all reference nodules, every type), as the FP candidates are NLST501; LIDC volumes were not used.",
+  "FPs: NLST501 candidates that hit no reference nodule (irrelevant ones dropped, as in the primary scoring) with score > the per-run lidc_val 1 FP/scan threshold. Tubular share per arm pools the FPs of all available seeds; per-seed shares are also given. The 95% CI uses the same participant resample matrix (threshold fixed, ratio of resampled counts).",
+  "Vessel-contact tertiles: cut-points at the 1/3 and 2/3 quantiles (numpy linear) of vessel contact over the NLST501 subsolid reference nodules; T1 <= q1 < T2 <= q2 < T3.",
+  "FPs cluster in a few scans (pooled over seeds, the 5 scans with most FPs hold A0_11n 26%, A1_11n 26%, A2_11n 24%, A3_11n 23%, A0_retina 28%, A1_retina 25% of the FPs), so the participant-level CIs of the tubular share are wide.",
+  "0 of 456 subsolid reference shells reach past the cube or volume edge (r + 3 mm > distance to edge); their shell is truncated, as the 48-mm cube is fixed.",
+  "43 of 456 subsolid reference centres lie outside the lung mask (pleural distance 0, counted as contact)."
+ ]
+}
