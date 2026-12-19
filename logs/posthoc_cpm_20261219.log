@@ -1,0 +1,147 @@
+lidc_test A0_11n_s0 subsolid CPM 0.7063  all CPM 0.7939
+lidc_test A1_11n_s0 subsolid CPM 0.6587  all CPM 0.7812
+lidc_test A2_11n_s0 subsolid CPM 0.6825  all CPM 0.7878
+lidc_test A3_11n_s0 subsolid CPM 0.6667  all CPM 0.7752
+lidc_test A0_11n_s1 subsolid CPM 0.7024  all CPM 0.7914
+lidc_test A1_11n_s1 subsolid CPM 0.6706  all CPM 0.8005
+lidc_test A2_11n_s1 subsolid CPM 0.6905  all CPM 0.8077
+lidc_test A3_11n_s1 subsolid CPM 0.6865  all CPM 0.7752
+lidc_test A0_11n_s2 subsolid CPM 0.6905  all CPM 0.7951
+lidc_test A1_11n_s2 subsolid CPM 0.6825  all CPM 0.7842
+lidc_test A2_11n_s2 subsolid CPM 0.6825  all CPM 0.7625
+lidc_test A3_11n_s2 subsolid CPM 0.6786  all CPM 0.7854
+lidc_test A0_retina_s0 subsolid CPM 0.6230  all CPM 0.7318
+lidc_test A1_retina_s0 subsolid CPM 0.6230  all CPM 0.7354
+lidc_test A0_26n_s0 subsolid CPM 0.6706  all CPM 0.7613
+lidc_test A1_26n_s0 subsolid CPM 0.6587  all CPM 0.7480
+nlst501 A0_11n_s0 subsolid CPM 0.3750  all CPM 0.4632
+nlst501 A1_11n_s0 subsolid CPM 0.3810  all CPM 0.4784
+nlst501 A2_11n_s0 subsolid CPM 0.3697  all CPM 0.4521
+nlst501 A3_11n_s0 subsolid CPM 0.3640  all CPM 0.4470
+nlst501 A0_11n_s1 subsolid CPM 0.3803  all CPM 0.4841
+nlst501 A1_11n_s1 subsolid CPM 0.4026  all CPM 0.5014
+nlst501 A2_11n_s1 subsolid CPM 0.3907  all CPM 0.4753
+nlst501 A3_11n_s1 subsolid CPM 0.3712  all CPM 0.4631
+nlst501 A0_11n_s2 subsolid CPM 0.3882  all CPM 0.4773
+nlst501 A1_11n_s2 subsolid CPM 0.3791  all CPM 0.4737
+nlst501 A2_11n_s2 subsolid CPM 0.3653  all CPM 0.4465
+nlst501 A3_11n_s2 subsolid CPM 0.3994  all CPM 0.4876
+nlst501 A0_retina_s0 subsolid CPM 0.4010  all CPM 0.4925
+nlst501 A1_retina_s0 subsolid CPM 0.3966  all CPM 0.4815
+nlst501 A0_26n_s0 subsolid CPM 0.3885  all CPM 0.4762
+nlst501 A1_26n_s0 subsolid CPM 0.3709  all CPM 0.4595
+{
+ "lidc_test": {
+  "per_arm": {
+   "A0_11n": 0.6997,
+   "A1_11n": 0.6706,
+   "A2_11n": 0.6852,
+   "A3_11n": 0.6773,
+   "A0_retina": 0.623,
+   "A1_retina": 0.623,
+   "A0_26n": 0.6706,
+   "A1_26n": 0.6587
+  },
+  "diff": {
+   "A1-A0_11n": {
+    "est": -0.0291,
+    "ci": [
+     -0.0722,
+     0.0222
+    ]
+   },
+   "A2-A0_11n": {
+    "est": -0.0145,
+    "ci": [
+     -0.0454,
+     0.0162
+    ]
+   },
+   "A2-A1_11n": {
+    "est": 0.0146,
+    "ci": [
+     -0.0394,
+     0.0534
+    ]
+   },
+   "A3-A0_11n": {
+    "est": -0.0224,
+    "ci": [
+     -0.0577,
+     0.0138
+    ]
+   },
+   "A1-A0_retina": {
+    "est": 0.0,
+    "ci": [
+     -0.0564,
+     0.0476
+    ]
+   },
+   "A1-A0_26n": {
+    "est": -0.0119,
+    "ci": [
+     -0.0816,
+     0.0453
+    ]
+   }
+  }
+ },
+ "nlst501": {
+  "per_arm": {
+   "A0_11n": 0.3812,
+   "A1_11n": 0.3875,
+   "A2_11n": 0.3752,
+   "A3_11n": 0.3782,
+   "A0_retina": 0.401,
+   "A1_retina": 0.3966,
+   "A0_26n": 0.3885,
+   "A1_26n": 0.3709
+  },
+  "diff": {
+   "A1-A0_11n": {
+    "est": 0.0063,
+    "ci": [
+     -0.0085,
+     0.0188
+    ]
+   },
+   "A2-A0_11n": {
+    "est": -0.006,
+    "ci": [
+     -0.0202,
+     0.0086
+    ]
+   },
+   "A2-A1_11n": {
+    "est": -0.0123,
+    "ci": [
+     -0.0231,
+     0.0016
+    ]
+   },
+   "A3-A0_11n": {
+    "est": -0.003,
+    "ci": [
+     -0.014,
+     0.0067
+    ]
+   },
+   "A1-A0_retina": {
+    "est": -0.0044,
+    "ci": [
+     -0.017,
+     0.0083
+    ]
+   },
+   "A1-A0_26n": {
+    "est": -0.0176,
+    "ci": [
+     -0.0358,
+     0.0059
+    ]
+   }
+  }
+ }
+}
+check {'lidc_test': True, 'nlst501': True}

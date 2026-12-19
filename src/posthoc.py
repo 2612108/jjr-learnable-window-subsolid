@@ -71,12 +71,12 @@ def main():
                check=dict(primary_reproduced=ok, primary=P, analysis_json_primary=dict(n=prim["n"], est=prim["est"], ci=prim["ci"])))
 
     # ================================================================ 1. matched false-positive rate
-    pairs = [("A1", "A0", "11n"), ("A2", "A1", "11n"), ("A2", "A0", "11n"), ("A3", "A0", "11n"), ("A1", "A0", "retina")]
+    pairs = [("A1", "A0", "11n"), ("A2", "A1", "11n"), ("A2", "A0", "11n"), ("A3", "A0", "11n"), ("A1", "A0", "retina"), ("A1", "A0", "26n")]
     realised = {}
     for r in avail:
         realised[r] = dict(protocol_threshold=A.r4(THR[r]), **{f"fp_per_scan_{s}": A.r4((E[r][s]["fp_scores"] > THR[r]).sum() / ctx[s]["n_scans"]) for s in A.TESTS})
     per_arm_fp = {}
-    for det, arms in (("11n", A.ARMS11), ("retina", ["A0", "A1"])):
+    for det, arms in (("11n", A.ARMS11), ("retina", ["A0", "A1"]), ("26n", ["A0", "A1"])):
         for a in arms:
             rs = runs_of(det, a)
             per_arm_fp[f"{a}_{det}"] = {f"fp_per_scan_{s}_mean_over_seeds": A.r4(np.mean([realised[r][f"fp_per_scan_{s}"] for r in rs])) for s in A.TESTS}
@@ -87,7 +87,7 @@ def main():
         runinfo = {r: dict(threshold=A.r4(thr[r]), fp_per_scan_nlst501=A.r4((E[r]["nlst501"]["fp_scores"] > thr[r]).sum() / NS),
                            sens_subsolid=A.r4(D[r][M["subsolid"]].mean()), sens_solid=A.r4(D[r][M["solid"]].mean())) for r in avail}
         sensarm = {}
-        for det, arms in (("11n", A.ARMS11), ("retina", ["A0", "A1"])):
+        for det, arms in (("11n", A.ARMS11), ("retina", ["A0", "A1"]), ("26n", ["A0", "A1"])):
             for a in arms:
                 x, rs = frac(det, a, D); sensarm[f"{a}_{det}"] = dict(subsolid=A.r4(x[M["subsolid"]].mean()), solid=A.r4(x[M["solid"]].mean()))
         con = {}

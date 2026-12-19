@@ -123,7 +123,8 @@ def pp(c): return f"{100 * c['est']:+.1f} ({100 * c['ci'][0]:+.1f} to {100 * c['
 def cpmd(c): return f"{c['est']:+.3f} ({c['ci'][0]:+.3f} to {c['ci'][1]:+.3f})".replace("-", "−")
 def n_(x): return f"{x:,}"
 ARMNAME = {"A0_11n": "A0, fixed lung window", "A1_11n": "A1, learnable transfer function", "A2_11n": "A2, free 24-to-3 mixing",
-           "A3_11n": "A3, three fixed windows", "A0_retina": "A0, fixed lung window", "A1_retina": "A1, learnable transfer function"}
+           "A3_11n": "A3, three fixed windows", "A0_retina": "A0, fixed lung window", "A1_retina": "A1, learnable transfer function",
+           "A0_26n": "A0, fixed lung window", "A1_26n": "A1, learnable transfer function"}
 
 
 def tables():
@@ -162,7 +163,7 @@ def tables():
     rows.append(["*RetinaNet 3D (seed 0)*", "", "", "", "", ""])
     for k in ("A0_retina", "A1_retina"): rows.append([ARMNAME[k]] + [pct(S[k][g]) for g in ("subsolid", "solid", "nonsolid", "partsolid", "all")])
     rows.append(["*YOLO26n (seed 0)*", "", "", "", "", ""])
-    rows.append(["A0 and A1", "[[YOLO26N: rows]]", "", "", "", ""])
+    for k in ("A0_26n", "A1_26n"): rows.append([ARMNAME[k]] + [pct(S[k][g]) for g in ("subsolid", "solid", "nonsolid", "partsolid", "all")])
     T.append(("**Table 2** Sensitivity at the operating point (1 false positive per scan on LIDC-IDRI validation) on NLST501, by arm and nodule type",
               rows, [3.6, 2.5, 2.5, 2.5, 2.5, 2.5],
               ["Values are sensitivity, % (95% CI). YOLO11n values average the per-nodule detection over three seeds. 95% CIs are from 10,000 "
@@ -182,7 +183,7 @@ def tables():
     rows.append(["*RetinaNet 3D (seed 0)*", "", "", "", ""])
     rows.append([lab["A1-A0_retina"], pp(C["A1-A0_retina"]["subsolid"]), pp(C["A1-A0_retina"]["solid"]), pp(C["A1-A0_retina"]["all"]), cpmd(CP["A1-A0_retina"])])
     rows.append(["*YOLO26n (seed 0)*", "", "", "", ""])
-    rows.append(["A1 − A0", "[[YOLO26N: A1−A0 row]]", "", "", ""])
+    rows.append(["A1 − A0", pp(C["A1-A0_26n"]["subsolid"]), pp(C["A1-A0_26n"]["solid"]), pp(C["A1-A0_26n"]["all"]), cpmd(CP["A1-A0_26n"])])
     assert abs(C["A1-A0_11n"]["subsolid"]["est"] - RES["primary"]["est"]) < 1e-9
     T.append(("**Table 3** Paired differences in sensitivity and CPM on NLST501", rows, [3.3, 2.9, 2.9, 2.9, 3.8],
               ["Sensitivity differences are percentage points (95% CI); CPM differences are on the 0–1 scale (95% CI). All CIs are from "
@@ -192,25 +193,33 @@ def tables():
                f"^b^ Nodules on whose type (subsolid or solid) at least 75% of readers agreed (subsolid n = {HA['primary']['n']}, solid n = {HA['H2']['n']})",
                "CI, confidence interval; CPM, competition performance metric (mean sensitivity at 1/8 to 8 false positives per scan)"], ()))
     # Table 4. Model size, computation and training time
-    De = RES["descriptive"]; rows = [["Detector and arm", "Parameters", "Trainable adapter parameters", "GFLOPs^a^", "Epochs or iterations^b^", "Training time^c^"]]
-    rows.append(["*YOLO11n*", "", "", "", "", ""])
+    De = RES["descriptive"]; TM = json.load(open(f"{P}/results/timing.json"))
+    def inf(r): v = r["inference_s_per_scan"]; return f"{v['median']:.1f} ({v['iqr'][0]:.1f}–{v['iqr'][1]:.1f})"
+    rows = [["Detector and arm", "Parameters", "Trainable adapter parameters", "GFLOPs^a^", "Epochs or iterations^b^", "Training time^c^", "Inference, s per scan^d^"]]
+    rows.append(["*YOLO11n*", "", "", "", "", "", ""])
     for a in ("A0", "A1", "A2", "A3"):
         rs = [De[f"{a}_11n_s{s}"] for s in (0, 1, 2)]; assert len({r["params_total"] for r in rs}) == 1
         ep = [r["epochs_run"] for r in rs]; sp = [r["s_per_epoch_median"] for r in rs]
         rows.append([ARMNAME[f"{a}_11n"], n_(rs[0]["params_total"]), n_(rs[0]["params_adapter_trainable"]), f"{rs[0]['gflops']:,.2f}",
-                     f"{min(ep)}–{max(ep)} epochs", f"{min(sp):.0f}–{max(sp):.0f} s per epoch"])
-    rows.append(["*RetinaNet 3D*", "", "", "", "", ""])
+                     f"{min(ep)}–{max(ep)} epochs", f"{min(sp):.0f}–{max(sp):.0f} s per epoch", inf(De[f"{a}_11n_s0"])])
+    rows.append(["*RetinaNet 3D*", "", "", "", "", "", ""])
     for a in ("A0", "A1"):
         r = De[f"{a}_retina_s0"]
         rows.append([ARMNAME[f"{a}_retina"], n_(r["params_total"]), n_(r["params_adapter_trainable"]), f"{r['gflops']:,.2f}", f"{n_(r['iterations'])} iterations",
-                     f"{r['s_per_1000_iterations']:.0f} s per 1,000 iterations"])
-    rows.append(["*YOLO26n*", "", "", "", "", ""]); rows.append(["A0 and A1", "[[YOLO26N: descriptive]]", "", "", "", ""])
-    T.append(("**Table 4** Model size, computation and training time", rows, [3.6, 2.2, 2.2, 1.6, 2.6, 3.2],
+                     f"{r['s_per_1000_iterations']:.0f} s per 1,000 iterations", inf(r)])
+    rows.append(["*YOLO26n (seed 0)*", "", "", "", "", "", ""])
+    for a in ("A0", "A1"):
+        r = De[f"{a}_26n_s0"]
+        rows.append([ARMNAME[f"{a}_26n"], n_(r["params_total"]), n_(r["params_adapter_trainable"]), f"{r['gflops']:,.2f}", f"{r['epochs_run']} epochs",
+                     f"{r['s_per_epoch_median']:.0f} s per epoch", inf(r)])
+    T.append(("**Table 4** Model size, computation, training and inference time", rows, [3.3, 1.8, 1.8, 1.7, 2.1, 2.8, 2.4],
               ["^a^ YOLO11n: one forward pass on a 512 × 512 slice stack; RetinaNet 3D: one forward pass on a 128 × 128 × 64 voxel patch",
-               "^b^ YOLO11n: range over seeds 0–2 (early stopping); RetinaNet 3D: fixed schedule",
-               "^c^ Median time per epoch, range over seeds (YOLO11n), or time per 1,000 iterations (RetinaNet 3D), on one GeForce RTX 3060 "
+               "^b^ YOLO11n: range over seeds 0–2 (early stopping); YOLO26n: seed 0 (early stopping); RetinaNet 3D: fixed schedule",
+               "^c^ Median time per epoch, range over seeds (YOLO11n) or seed 0 (YOLO26n), or time per 1,000 iterations (RetinaNet 3D), on one GeForce RTX 3060 "
                "shared with other jobs; indicative only. YOLO11n A0 and A1 seed 0 were resumed after a guard stop (see Deviations)",
-               "Inference time per scan: [[TIMING]]",
+               f"^d^ Seed 0 runs; median (interquartile range) over the same 20 NLST501 scans after 2 warm-up scans, one job at a time on the same GPU "
+               f"({TM['env_yolo']['gpu'].replace('NVIDIA ', '')}, driver {TM['env_yolo']['driver']}, CUDA {TM['env_yolo']['cuda_driver_api']}); from the "
+               "loaded HU volume to the final 3D candidates, file loading excluded",
                "GFLOPs, giga floating-point operations"], ()))
     return T
 

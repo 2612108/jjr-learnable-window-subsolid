@@ -1,0 +1,58 @@
+available runs: ['A0_11n_s0', 'A1_11n_s0', 'A2_11n_s0', 'A3_11n_s0', 'A0_11n_s1', 'A1_11n_s1', 'A2_11n_s1', 'A3_11n_s1', 'A0_11n_s2', 'A1_11n_s2', 'A2_11n_s2', 'A3_11n_s2', 'A0_retina_s0', 'A1_retina_s0', 'A0_26n_s0', 'A1_26n_s0'] 
+missing (skipped): []
+lidc_val scans 89 participants 89 reference nodules 121 {'solid': 107, 'partsolid': 13, 'nonsolid': 1}
+lidc_test scans 179 participants 179 reference nodules 237 {'solid': 201, 'nonsolid': 22, 'partsolid': 14}
+nlst501 scans 492 participants 492 reference nodules 1612 {'solid': 1154, 'partsolid': 365, 'nonsolid': 91, 'unknown': 2}
+A0_11n_s0 thr 0.4591 {'lidc_test': 0.848, 'nlst501': 0.467}
+A1_11n_s0 thr 0.4954 {'lidc_test': 0.806, 'nlst501': 0.458}
+A2_11n_s0 thr 0.4773 {'lidc_test': 0.827, 'nlst501': 0.474}
+A3_11n_s0 thr 0.4770 {'lidc_test': 0.823, 'nlst501': 0.471}
+A0_11n_s1 thr 0.4916 {'lidc_test': 0.835, 'nlst501': 0.481}
+A1_11n_s1 thr 0.4912 {'lidc_test': 0.831, 'nlst501': 0.507}
+A2_11n_s1 thr 0.4812 {'lidc_test': 0.835, 'nlst501': 0.501}
+A3_11n_s1 thr 0.4991 {'lidc_test': 0.814, 'nlst501': 0.476}
+A0_11n_s2 thr 0.4866 {'lidc_test': 0.835, 'nlst501': 0.465}
+A1_11n_s2 thr 0.4490 {'lidc_test': 0.823, 'nlst501': 0.461}
+A2_11n_s2 thr 0.4852 {'lidc_test': 0.819, 'nlst501': 0.467}
+A3_11n_s2 thr 0.4579 {'lidc_test': 0.831, 'nlst501': 0.48}
+A0_retina_s0 thr 0.9606 {'lidc_test': 0.793, 'nlst501': 0.455}
+A1_retina_s0 thr 0.9638 {'lidc_test': 0.789, 'nlst501': 0.463}
+A0_26n_s0 thr 0.4750 {'lidc_test': 0.827, 'nlst501': 0.482}
+A1_26n_s0 thr 0.4717 {'lidc_test': 0.776, 'nlst501': 0.459}
+cpm lidc_test A0_11n_s0 0.7939
+cpm lidc_test A1_11n_s0 0.7812
+cpm lidc_test A2_11n_s0 0.7878
+cpm lidc_test A3_11n_s0 0.7752
+cpm lidc_test A0_11n_s1 0.7914
+cpm lidc_test A1_11n_s1 0.8005
+cpm lidc_test A2_11n_s1 0.8077
+cpm lidc_test A3_11n_s1 0.7752
+cpm lidc_test A0_11n_s2 0.7951
+cpm lidc_test A1_11n_s2 0.7842
+cpm lidc_test A2_11n_s2 0.7625
+cpm lidc_test A3_11n_s2 0.7854
+cpm lidc_test A0_retina_s0 0.7318
+cpm lidc_test A1_retina_s0 0.7354
+cpm lidc_test A0_26n_s0 0.7613
+cpm lidc_test A1_26n_s0 0.748
+cpm nlst501 A0_11n_s0 0.4632
+cpm nlst501 A1_11n_s0 0.4784
+cpm nlst501 A2_11n_s0 0.4521
+cpm nlst501 A3_11n_s0 0.447
+cpm nlst501 A0_11n_s1 0.4841
+cpm nlst501 A1_11n_s1 0.5014
+cpm nlst501 A2_11n_s1 0.4753
+cpm nlst501 A3_11n_s1 0.4631
+cpm nlst501 A0_11n_s2 0.4773
+cpm nlst501 A1_11n_s2 0.4737
+cpm nlst501 A2_11n_s2 0.4465
+cpm nlst501 A3_11n_s2 0.4876
+cpm nlst501 A0_retina_s0 0.4925
+cpm nlst501 A1_retina_s0 0.4815
+cpm nlst501 A0_26n_s0 0.4762
+cpm nlst501 A1_26n_s0 0.4595
+gee lidc_test A0_A1 done
+gee lidc_test A0_A1_A2_A3 done
+gee nlst501 A0_A1 done
+gee nlst501 A0_A1_A2_A3 done
+done in 0:03:20.487966

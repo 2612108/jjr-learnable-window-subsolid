@@ -348,6 +348,7 @@ def main():
         res["gee"] = dict(skipped=f"statsmodels not importable: {e!r}")
 
     # ---------------- descriptive table + learned transfer functions
+    TIMING = json.load(open(f"{OUT}/timing.json"))["models"] if os.path.exists(f"{OUT}/timing.json") else {}
     venvs = dict(yolo=os.path.expanduser("~/paper13/venv/bin/python"), retina=os.path.expanduser("~/paper_fm/venv/bin/python"))
     desc = {}
     for mode, py in venvs.items():
@@ -369,7 +370,8 @@ def main():
             t = pd.read_csv(rc).time.values; dt = np.diff(np.r_[0.0, t]); dt = np.where(dt > 0, dt, t)  # cumulative time resets after a resume
             row.update(epochs_run=int(len(t)), s_per_epoch_median=r4(np.median(dt)), train_s_total_from_log=r4(dt.sum()), resumed=bool((np.diff(t) < 0).any()))
         if "iters" in ri: row.update(iterations=ri["iters"], s_per_1000_iterations=r4(ri["train_s"] / ri["iters"] * 1000))
-        row["inference_s_per_scan"] = "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+        tm = TIMING.get(run)  # results/timing.json from src/timing.py (one controlled GPU run, 20 NLST501 scans)
+        row["inference_s_per_scan"] = dict(median=tm["median_s"], iqr=[tm["q1_s"], tm["q3_s"]], n_scans=len(tm["per_scan_s"])) if tm else "not measured"
         table[run] = row
     res["descriptive"] = table
     tf = {r: dict(w=desc[r]["a1_w"], b=desc[r]["a1_b"]) for r in avail if r in desc and "a1_w" in desc[r]}
@@ -391,7 +393,8 @@ def main():
         "Transfer-function figure: ground-glass band -800 to -300 HU from protocol section 1; the protocol gives no solid-tissue band, so -100 to +100 HU "
         "(soft tissue) was used. YOLO11n A1 uses the best.pt EMA weights.",
         "Training time per epoch = median epoch duration from runs/<run>/results.csv (cumulative 'time' column, reset handled for resumed runs); "
-        "run_info.json train_s covers only the post-resume part for A0_11n_s0 and A1_11n_s0. Inference time per scan needs a controlled GPU run: not measured."]
+        "run_info.json train_s covers only the post-resume part for A0_11n_s0 and A1_11n_s0. Inference time per scan (seed 0 runs only) from "
+        "results/timing.json (src/timing.py: one controlled run on the RTX 3060, same 20 NLST501 scans after 2 warm-up scans, median and IQR)."]
     json.dump(res, open(f"{OUT}/analysis.json", "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
     figures(froc_curves, tf, res); summary(res)
     print("done in", datetime.datetime.now() - t0, flush=True)
@@ -462,6 +465,9 @@ def fmt(c, pct=True):
 def sens(c): return f"{100 * c['est']:.1f}% ({100 * c['ci'][0]:.1f}-{100 * c['ci'][1]:.1f})" if c and c.get("est") is not None else "n/a"
 
 
+def _inf(v): return f"{v['median']:.2f} (IQR {v['iqr'][0]:.2f}-{v['iqr'][1]:.2f})" if isinstance(v, dict) else "not measured"
+
+
 def summary(res):
     L = ["# Bài 15 prespecified analysis: summary", "",
          f"Generated {res['generated']} by `src/analysis.py` from the locked protocol ({res['protocol']}). {res['n_boot']:,} participant-level paired bootstrap resamples (seed {res['bootstrap_seed']}). "
@@ -510,7 +516,7 @@ def summary(res):
     L += ["", "## Descriptive (protocol section 7)", "", "| Run | Params | Adapter params | GFLOPs | Epochs / iterations | s per epoch (median) or per 1,000 it | Resumed | Inference s/scan |", "|---|---|---|---|---|---|---|---|"]
     for r, d in res["descriptive"].items():
         L.append(f"| {r} | {d.get('params_total')} | {d.get('params_adapter_trainable')} | {d.get('gflops')} | {d.get('epochs_run', d.get('iterations'))} | "
-                 f"{d.get('s_per_epoch_median', d.get('s_per_1000_iterations'))} | {d.get('resumed', '')} | not measured (GPU) |")
+                 f"{d.get('s_per_epoch_median', d.get('s_per_1000_iterations'))} | {d.get('resumed', '')} | {_inf(d.get('inference_s_per_scan'))} |")
     L += ["", "GFLOPs: YOLO = one 512 x 512 forward pass (2 x multiply-accumulates, torch FlopCounterMode, CPU); RetinaNet = network forward on one "
           "128 x 128 x 64 training patch. Training times share the machine with other jobs and are indicative only.", "",
           "## Figures", "", "- results/figures/froc_per_arm.png / .pdf", "- results/figures/a1_transfer_functions.png / .pdf", "",

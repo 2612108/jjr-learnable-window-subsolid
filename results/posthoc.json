@@ -1,6 +1,6 @@
 {
  "label": "POST HOC (not prespecified; requested by a mock reviewer; descriptive, does not change the protocol H1 decision)",
- "generated": "2026-12-19T00:05:18",
+ "generated": "2026-12-19T17:14:55",
  "script": "src/posthoc.py",
  "n_boot": 10000,
  "bootstrap_seed": 15,
@@ -18,7 +18,9 @@
   "A2_11n_s2",
   "A3_11n_s2",
   "A0_retina_s0",
-  "A1_retina_s0"
+  "A1_retina_s0",
+  "A0_26n_s0",
+  "A1_26n_s0"
  ],
  "check": {
   "primary_reproduced": true,
@@ -115,6 +117,16 @@
      "protocol_threshold": 0.9638,
      "fp_per_scan_lidc_test": 0.9777,
      "fp_per_scan_nlst501": 0.8394
+    },
+    "A0_26n_s0": {
+     "protocol_threshold": 0.475,
+     "fp_per_scan_lidc_test": 0.9888,
+     "fp_per_scan_nlst501": 0.8882
+    },
+    "A1_26n_s0": {
+     "protocol_threshold": 0.4717,
+     "fp_per_scan_lidc_test": 1.0168,
+     "fp_per_scan_nlst501": 0.8496
     }
    },
    "per_arm": {
@@ -141,6 +153,14 @@
     "A1_retina": {
      "fp_per_scan_lidc_test_mean_over_seeds": 0.9777,
      "fp_per_scan_nlst501_mean_over_seeds": 0.8394
+    },
+    "A0_26n": {
+     "fp_per_scan_lidc_test_mean_over_seeds": 0.9888,
+     "fp_per_scan_nlst501_mean_over_seeds": 0.8882
+    },
+    "A1_26n": {
+     "fp_per_scan_lidc_test_mean_over_seeds": 1.0168,
+     "fp_per_scan_nlst501_mean_over_seeds": 0.8496
     }
    }
   },
@@ -229,6 +249,18 @@
      "fp_per_scan_nlst501": 1.0,
      "sens_subsolid": 0.4079,
      "sens_solid": 0.5433
+    },
+    "A0_26n_s0": {
+     "threshold": 0.4594,
+     "fp_per_scan_nlst501": 1.0,
+     "sens_subsolid": 0.3947,
+     "sens_solid": 0.5338
+    },
+    "A1_26n_s0": {
+     "threshold": 0.4338,
+     "fp_per_scan_nlst501": 1.0,
+     "sens_subsolid": 0.3728,
+     "sens_solid": 0.5217
     }
    },
    "sensitivity_per_arm": {
@@ -255,6 +287,14 @@
     "A1_retina": {
      "subsolid": 0.4079,
      "solid": 0.5433
+    },
+    "A0_26n": {
+     "subsolid": 0.3947,
+     "solid": 0.5338
+    },
+    "A1_26n": {
+     "subsolid": 0.3728,
+     "solid": 0.5217
     }
    },
    "contrasts": {
@@ -367,6 +407,28 @@
       "sens_a": 0.5433,
       "sens_b": 0.5624
      }
+    },
+    "A1-A0_26n": {
+     "subsolid": {
+      "n": 456,
+      "est": -0.0219,
+      "ci": [
+       -0.0546,
+       0.0102
+      ],
+      "sens_a": 0.3728,
+      "sens_b": 0.3947
+     },
+     "solid": {
+      "n": 1154,
+      "est": -0.0121,
+      "ci": [
+       -0.0345,
+       0.0096
+      ],
+      "sens_a": 0.5217,
+      "sens_b": 0.5338
+     }
     }
    }
   },
@@ -455,6 +517,18 @@
      "fp_per_scan_nlst501": 0.5,
      "sens_subsolid": 0.2566,
      "sens_solid": 0.4142
+    },
+    "A0_26n_s0": {
+     "threshold": 0.5547,
+     "fp_per_scan_nlst501": 0.5,
+     "sens_subsolid": 0.2851,
+     "sens_solid": 0.4393
+    },
+    "A1_26n_s0": {
+     "threshold": 0.5712,
+     "fp_per_scan_nlst501": 0.5,
+     "sens_subsolid": 0.2851,
+     "sens_solid": 0.4185
     }
    },
    "sensitivity_per_arm": {
@@ -481,6 +555,14 @@
     "A1_retina": {
      "subsolid": 0.2566,
      "solid": 0.4142
+    },
+    "A0_26n": {
+     "subsolid": 0.2851,
+     "solid": 0.4393
+    },
+    "A1_26n": {
+     "subsolid": 0.2851,
+     "solid": 0.4185
     }
    },
    "contrasts": {
@@ -593,6 +675,28 @@
       "sens_a": 0.4142,
       "sens_b": 0.4333
      }
+    },
+    "A1-A0_26n": {
+     "subsolid": {
+      "n": 456,
+      "est": 0.0,
+      "ci": [
+       -0.0326,
+       0.0323
+      ],
+      "sens_a": 0.2851,
+      "sens_b": 0.2851
+     },
+     "solid": {
+      "n": 1154,
+      "est": -0.0208,
+      "ci": [
+       -0.0418,
+       0.0009
+      ],
+      "sens_a": 0.4185,
+      "sens_b": 0.4393
+     }
     }
    }
   },
@@ -640,6 +744,13 @@
       -0.0219,
       -0.0023
      ]
+    },
+    "A1-A0_26n": {
+     "est": -0.0167,
+     "ci": [
+      -0.0306,
+      0.0013
+     ]
     }
    },
    "lidc_test": {
@@ -683,6 +794,13 @@
      "ci": [
       -0.0343,
       0.0243
+     ]
+    },
+    "A1-A0_26n": {
+     "est": -0.0133,
+     "ci": [
+      -0.0423,
+      0.0109
      ]
     }
    }
@@ -1030,6 +1148,31 @@
     "band_share_of_total_variation": 0.3893,
     "monotonic": false,
     "unnormalised_band_rise": 5.3271,
+    "unnormalised_band_rise_A0": 0.3571
+   },
+   "A1_26n_s0": {
+    "weights": [
+     1.3154,
+     1.2285,
+     1.0107,
+     1.2451,
+     0.5952,
+     1.5391,
+     -0.5337,
+     1.0449
+    ],
+    "bias": -0.6367,
+    "output_min": -0.6367,
+    "output_max": 6.8086,
+    "hu_at_min": -1000.0,
+    "hu_at_max": 400.0,
+    "global_gain_vs_A0": 7.4453,
+    "band_share_of_normalised_range": 0.4444,
+    "band_share_linear_window": 0.3571,
+    "band_share_ratio_vs_linear": 1.2444,
+    "band_share_of_total_variation": 0.3887,
+    "monotonic": false,
+    "unnormalised_band_rise": 3.3089,
     "unnormalised_band_rise_A0": 0.3571
    },
    "A1_retina_s0": {
@@ -1444,5 +1587,5 @@
   "Matched-FP thresholds are derived on NLST501 (the test set) and are therefore optimistic for absolute sensitivity; they serve only to compare arms at equal FP burden.",
   "Unknown-type NLST501 nodules (2 under the locked labels) enter no type contrast."
  ],
- "runtime_s": 24.5
+ "runtime_s": 27.5
 }

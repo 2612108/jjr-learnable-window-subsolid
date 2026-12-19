@@ -1,9 +1,9 @@
 # Bài 15 prespecified analysis: summary
 
-Generated 2026-12-18T15:47:05 by `src/analysis.py` from the locked protocol (protocol/Protocol_v1.md (v1 + Amendments 1-2 + operational note + RetinaNet settings)). 10,000 participant-level paired bootstrap resamples (seed 15). Differences are in percentage points (pp).
+Generated 2026-12-19T17:11:12 by `src/analysis.py` from the locked protocol (protocol/Protocol_v1.md (v1 + Amendments 1-2 + operational note + RetinaNet settings)). 10,000 participant-level paired bootstrap resamples (seed 15). Differences are in percentage points (pp).
 
-Runs analysed: A0_11n_s0, A1_11n_s0, A2_11n_s0, A3_11n_s0, A0_11n_s1, A1_11n_s1, A2_11n_s1, A3_11n_s1, A0_11n_s2, A1_11n_s2, A2_11n_s2, A3_11n_s2, A0_retina_s0, A1_retina_s0.
-Runs missing (skipped; rerun the script when they exist): A0_26n_s0, A1_26n_s0.
+Runs analysed: A0_11n_s0, A1_11n_s0, A2_11n_s0, A3_11n_s0, A0_11n_s1, A1_11n_s1, A2_11n_s1, A3_11n_s1, A0_11n_s2, A1_11n_s2, A2_11n_s2, A3_11n_s2, A0_retina_s0, A1_retina_s0, A0_26n_s0, A1_26n_s0.
+Runs missing (skipped; rerun the script when they exist): none.
 
 ## Primary endpoint and H2 (YOLO11n, NLST501, seeds 0-2 averaged per nodule)
 
@@ -29,6 +29,8 @@ Runs missing (skipped; rerun the script when they exist): A0_26n_s0, A1_26n_s0.
 | A3_11n_s2 | 0.4579 | 1.00 | 1.18 | 0.88 |
 | A0_retina_s0 | 0.9606 | 1.00 | 0.82 | 0.67 |
 | A1_retina_s0 | 0.9638 | 1.00 | 0.98 | 0.84 |
+| A0_26n_s0 | 0.4750 | 1.00 | 0.99 | 0.89 |
+| A1_26n_s0 | 0.4717 | 1.00 | 1.02 | 0.85 |
 
 ## Sensitivity at the operating point, lidc_test (95% CI)
 
@@ -40,6 +42,8 @@ Runs missing (skipped; rerun the script when they exist): A0_26n_s0, A1_26n_s0.
 | A3_11n | 69.4% (54.5-84.0) | 84.6% (79.8-89.1) | 54.5% (35.9-72.9) | 92.9% (75.0-100.0) | 82.3% (77.6-86.7) |
 | A0_retina | 63.9% (47.6-80.0) | 82.1% (77.1-86.9) | 50.0% (29.2-71.4) | 85.7% (62.5-100.0) | 79.3% (74.1-84.2) |
 | A1_retina | 69.4% (53.8-84.9) | 80.6% (75.1-85.9) | 59.1% (38.5-81.2) | 85.7% (62.5-100.0) | 78.9% (73.5-84.1) |
+| A0_26n | 75.0% (61.2-89.7) | 84.1% (78.8-89.1) | 63.6% (46.2-83.3) | 92.9% (75.0-100.0) | 82.7% (77.6-87.5) |
+| A1_26n | 66.7% (51.6-82.1) | 79.6% (74.5-84.6) | 54.5% (35.3-73.9) | 85.7% (62.5-100.0) | 77.6% (72.9-82.3) |
 
 ### Contrasts, lidc_test (secondary 1, 2, 5; Amendment 1)
 
@@ -51,6 +55,7 @@ Runs missing (skipped; rerun the script when they exist): A0_26n_s0, A1_26n_s0.
 | A3-A0_11n | -3.7 pp (95% CI -7.8 to -0.8; n = 36) | -1.3 pp (95% CI -2.9 to +0.2; n = 201) | -1.7 pp (95% CI -3.1 to -0.4; n = 237) |
 | A3-A2_11n | -0.9 pp (95% CI -4.4 to +1.9; n = 36) | -0.3 pp (95% CI -2.4 to +1.6; n = 201) | -0.4 pp (95% CI -2.2 to +1.3; n = 237) |
 | A1-A0_retina | +5.6 pp (95% CI +0.0 to +15.2; n = 36) | -1.5 pp (95% CI -6.4 to +3.3; n = 201) | -0.4 pp (95% CI -4.7 to +3.7; n = 237) |
+| A1-A0_26n | -8.3 pp (95% CI -20.0 to +0.0; n = 36) | -4.5 pp (95% CI -9.4 to +0.0; n = 201) | -5.1 pp (95% CI -9.4 to -0.9; n = 237) |
 
 ### Subgroups, lidc_test (secondary 3)
 
@@ -78,6 +83,8 @@ Runs missing (skipped; rerun the script when they exist): A0_26n_s0, A1_26n_s0.
 | A2-A0_11n | solid|>=20 | +0.0 pp (95% CI -3.5 to +3.5; n = 28) |
 | A1-A0_retina | nonsolid | +9.1 pp (95% CI +0.0 to +25.0; n = 22) |
 | A1-A0_retina | partsolid | +0.0 pp (95% CI +0.0 to +0.0; n = 14) |
+| A1-A0_26n | nonsolid | -9.1 pp (95% CI -25.0 to +0.0; n = 22) |
+| A1-A0_26n | partsolid | -7.1 pp (95% CI -25.0 to +0.0; n = 14) |
 
 ### CPM, lidc_test (secondary 4)
 
@@ -89,12 +96,15 @@ Runs missing (skipped; rerun the script when they exist): A0_26n_s0, A1_26n_s0.
 | A3_11n | 0.779 (0.734-0.824) | 1.09 |
 | A0_retina | 0.732 (0.686-0.792) | 0.82 |
 | A1_retina | 0.735 (0.678-0.783) | 0.98 |
+| A0_26n | 0.761 (0.714-0.810) | 0.99 |
+| A1_26n | 0.748 (0.698-0.794) | 1.02 |
 | diff A1-A0_11n | -0.005 (-0.027 to +0.017) | |
 | diff A2-A0_11n | -0.007 (-0.025 to +0.010) | |
 | diff A2-A1_11n | -0.003 (-0.024 to +0.017) | |
 | diff A3-A0_11n | -0.015 (-0.029 to +0.003) | |
 | diff A3-A2_11n | -0.007 (-0.021 to +0.010) | |
 | diff A1-A0_retina | +0.004 (-0.034 to +0.024) | |
+| diff A1-A0_26n | -0.013 (-0.042 to +0.011) | |
 
 ## Sensitivity at the operating point, nlst501 (95% CI)
 
@@ -106,6 +116,8 @@ Runs missing (skipped; rerun the script when they exist): A0_26n_s0, A1_26n_s0.
 | A3_11n | 36.0% (31.6-40.5) | 52.0% (49.1-55.1) | 31.9% (21.9-41.0) | 37.1% (32.3-41.9) | 47.6% (45.0-50.2) |
 | A0_retina | 34.9% (30.4-39.2) | 49.7% (46.7-52.8) | 28.6% (18.3-38.0) | 36.4% (31.6-41.4) | 45.5% (42.9-48.1) |
 | A1_retina | 35.3% (30.7-40.0) | 50.7% (47.7-53.7) | 31.9% (22.6-41.8) | 36.2% (31.0-41.4) | 46.3% (43.7-48.9) |
+| A0_26n | 38.2% (33.1-43.1) | 52.1% (48.9-55.2) | 37.4% (27.3-46.9) | 38.4% (33.0-43.8) | 48.2% (45.6-50.9) |
+| A1_26n | 34.6% (29.8-39.5) | 50.3% (47.0-53.4) | 29.7% (19.5-39.3) | 35.9% (30.6-41.2) | 45.9% (43.1-48.7) |
 
 ### Contrasts, nlst501 (secondary 1, 2, 5; Amendment 1)
 
@@ -117,6 +129,7 @@ Runs missing (skipped; rerun the script when they exist): A0_26n_s0, A1_26n_s0.
 | A3-A0_11n | -0.3 pp (95% CI -2.2 to +1.7; n = 456) | +0.7 pp (95% CI -0.5 to +2.0; n = 1154) | +0.4 pp (95% CI -0.6 to +1.5; n = 1612) |
 | A3-A2_11n | -1.5 pp (95% CI -3.1 to +0.2; n = 456) | -0.1 pp (95% CI -1.3 to +1.2; n = 1154) | -0.4 pp (95% CI -1.5 to +0.6; n = 1612) |
 | A1-A0_retina | +0.4 pp (95% CI -2.5 to +3.4; n = 456) | +0.9 pp (95% CI -0.6 to +2.6; n = 1154) | +0.8 pp (95% CI -0.6 to +2.2; n = 1612) |
+| A1-A0_26n | -3.5 pp (95% CI -7.0 to +0.0; n = 456) | -1.8 pp (95% CI -3.9 to +0.2; n = 1154) | -2.3 pp (95% CI -4.1 to -0.5; n = 1612) |
 
 ### Subgroups, nlst501 (secondary 3)
 
@@ -144,6 +157,8 @@ Runs missing (skipped; rerun the script when they exist): A0_26n_s0, A1_26n_s0.
 | A2-A0_11n | solid|>=20 | -1.8 pp (95% CI -8.6 to +4.7; n = 37) |
 | A1-A0_retina | nonsolid | +3.3 pp (95% CI -3.5 to +11.1; n = 91) |
 | A1-A0_retina | partsolid | -0.3 pp (95% CI -3.5 to +3.0; n = 365) |
+| A1-A0_26n | nonsolid | -7.7 pp (95% CI -14.6 to -1.9; n = 91) |
+| A1-A0_26n | partsolid | -2.5 pp (95% CI -6.4 to +1.5; n = 365) |
 
 ### CPM, nlst501 (secondary 4)
 
@@ -155,12 +170,15 @@ Runs missing (skipped; rerun the script when they exist): A0_26n_s0, A1_26n_s0.
 | A3_11n | 0.466 (0.427-0.505) | 0.96 |
 | A0_retina | 0.492 (0.448-0.538) | 0.67 |
 | A1_retina | 0.481 (0.437-0.525) | 0.84 |
+| A0_26n | 0.476 (0.436-0.513) | 0.89 |
+| A1_26n | 0.460 (0.428-0.494) | 0.85 |
 | diff A1-A0_11n | +0.010 (+0.000 to +0.019) | |
 | diff A2-A0_11n | -0.017 (-0.030 to -0.002) | |
 | diff A2-A1_11n | -0.027 (-0.037 to -0.014) | |
 | diff A3-A0_11n | -0.009 (-0.017 to -0.000) | |
 | diff A3-A2_11n | +0.008 (-0.009 to +0.025) | |
 | diff A1-A0_retina | -0.011 (-0.022 to -0.002) | |
+| diff A1-A0_26n | -0.017 (-0.031 to +0.001) | |
 
 ## High reader agreement on type, NLST501 (secondary 8)
 
@@ -225,20 +243,22 @@ nlst501, arms A0_A1_A2_A3 (19320 rows, 457 participants, independence working co
 
 | Run | Params | Adapter params | GFLOPs | Epochs / iterations | s per epoch (median) or per 1,000 it | Resumed | Inference s/scan |
 |---|---|---|---|---|---|---|---|
-| A0_11n_s0 | 2604883 | 0 | 4.1051 | 86 | 343.165 | True | not measured (GPU) |
-| A1_11n_s0 | 2604892 | 9 | 4.1051 | 72 | 348.945 | True | not measured (GPU) |
-| A2_11n_s0 | 2604958 | 75 | 4.1428 | 82 | 335.65 | False | not measured (GPU) |
-| A3_11n_s0 | 2604913 | 30 | 4.1192 | 68 | 228.39 | False | not measured (GPU) |
-| A0_11n_s1 | 2604883 | 0 | 4.1051 | 68 | 334.7 | False | not measured (GPU) |
-| A1_11n_s1 | 2604892 | 9 | 4.1051 | 61 | 337.1 | False | not measured (GPU) |
-| A2_11n_s1 | 2604958 | 75 | 4.1428 | 61 | 339.7 | False | not measured (GPU) |
-| A3_11n_s1 | 2604913 | 30 | 4.1192 | 77 | 232.6 | False | not measured (GPU) |
-| A0_11n_s2 | 2604883 | 0 | 4.1051 | 75 | 351.03 | False | not measured (GPU) |
-| A1_11n_s2 | 2604892 | 9 | 4.1051 | 58 | 378.0 | False | not measured (GPU) |
-| A2_11n_s2 | 2604958 | 75 | 4.1428 | 68 | 358.8 | False | not measured (GPU) |
-| A3_11n_s2 | 2604913 | 30 | 4.1192 | 66 | 237.995 | False | not measured (GPU) |
-| A0_retina_s0 | 20902741 | 0 | 1266.2895 | 40000 | 824.775 |  | not measured (GPU) |
-| A1_retina_s0 | 20902750 | 9 | 1266.2895 | 40000 | 987.65 |  | not measured (GPU) |
+| A0_11n_s0 | 2604883 | 0 | 4.1051 | 86 | 343.165 | True | 3.99 (IQR 3.83-4.11) |
+| A1_11n_s0 | 2604892 | 9 | 4.1051 | 72 | 348.945 | True | 3.82 (IQR 3.56-3.99) |
+| A2_11n_s0 | 2604958 | 75 | 4.1428 | 82 | 335.65 | False | 3.76 (IQR 3.50-3.90) |
+| A3_11n_s0 | 2604913 | 30 | 4.1192 | 68 | 228.39 | False | 3.44 (IQR 3.19-3.60) |
+| A0_11n_s1 | 2604883 | 0 | 4.1051 | 68 | 334.7 | False | not measured |
+| A1_11n_s1 | 2604892 | 9 | 4.1051 | 61 | 337.1 | False | not measured |
+| A2_11n_s1 | 2604958 | 75 | 4.1428 | 61 | 339.7 | False | not measured |
+| A3_11n_s1 | 2604913 | 30 | 4.1192 | 77 | 232.6 | False | not measured |
+| A0_11n_s2 | 2604883 | 0 | 4.1051 | 75 | 351.03 | False | not measured |
+| A1_11n_s2 | 2604892 | 9 | 4.1051 | 58 | 378.0 | False | not measured |
+| A2_11n_s2 | 2604958 | 75 | 4.1428 | 68 | 358.8 | False | not measured |
+| A3_11n_s2 | 2604913 | 30 | 4.1192 | 66 | 237.995 | False | not measured |
+| A0_retina_s0 | 20902741 | 0 | 1266.2895 | 40000 | 824.775 |  | 20.28 (IQR 17.42-22.88) |
+| A1_retina_s0 | 20902750 | 9 | 1266.2895 | 40000 | 987.65 |  | 26.08 (IQR 22.84-29.15) |
+| A0_26n_s0 | 2533886 | 0 | 3.7278 | 61 | 354.62 | False | 3.86 (IQR 3.59-4.00) |
+| A1_26n_s0 | 2533895 | 9 | 3.7278 | 77 | 345.5 | False | 3.81 (IQR 3.54-3.96) |
 
 GFLOPs: YOLO = one 512 x 512 forward pass (2 x multiply-accumulates, torch FlopCounterMode, CPU); RetinaNet = network forward on one 128 x 128 x 64 training patch. Training times share the machine with other jobs and are indicative only.
 
@@ -260,4 +280,4 @@ GFLOPs: YOLO = one 512 x 512 forward pass (2 x multiply-accumulates, torch FlopC
 - statsmodels is not installed in ~/paper13/venv or ~/paper_fm/venv; the GEE uses the statsmodels 0.15.0 copy already in ~/paper12/pylib (PYTHONPATH, as in ~/paper13/src/analyze.py). Nothing was installed.
 - GEE arms: the protocol says 'arm x subsolid' without listing arms; fitted for A0+A1 (primary contrast) and for all four YOLO11n arms.
 - Transfer-function figure: ground-glass band -800 to -300 HU from protocol section 1; the protocol gives no solid-tissue band, so -100 to +100 HU (soft tissue) was used. YOLO11n A1 uses the best.pt EMA weights.
-- Training time per epoch = median epoch duration from runs/<run>/results.csv (cumulative 'time' column, reset handled for resumed runs); run_info.json train_s covers only the post-resume part for A0_11n_s0 and A1_11n_s0. Inference time per scan needs a controlled GPU run: not measured.
+- Training time per epoch = median epoch duration from runs/<run>/results.csv (cumulative 'time' column, reset handled for resumed runs); run_info.json train_s covers only the post-resume part for A0_11n_s0 and A1_11n_s0. Inference time per scan (seed 0 runs only) from results/timing.json (src/timing.py: one controlled run on the RTX 3060, same 20 NLST501 scans after 2 warm-up scans, median and IQR).

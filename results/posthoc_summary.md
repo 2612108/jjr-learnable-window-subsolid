@@ -1,6 +1,6 @@
 # Bài 15 - POST HOC sensitivity analyses
 
-**POST HOC (not prespecified; requested by a mock reviewer; descriptive, does not change the protocol H1 decision).** None of these analyses is in protocol/Protocol_v1.md or its amendments. Generated 2026-12-19T00:05:18 by `src/posthoc.py` from existing detector outputs only. Paired participant-level bootstrap, 10,000 resamples, seed 15, same resample matrix as src/analysis.py. Differences in percentage points (pp), 95% percentile CIs.
+**POST HOC (not prespecified; requested by a mock reviewer; descriptive, does not change the protocol H1 decision).** None of these analyses is in protocol/Protocol_v1.md or its amendments. Generated 2026-12-19T17:14:55 by `src/posthoc.py` from existing detector outputs only. Paired participant-level bootstrap, 10,000 resamples, seed 15, same resample matrix as src/analysis.py. Differences in percentage points (pp), 95% percentile CIs.
 
 ## Check
 
@@ -28,6 +28,8 @@ Per run, the threshold is the NLST501 false-positive score at rank floor(f x 492
 | A3_11n_s2 | 0.4579 | 0.876 | 1.184 |
 | A0_retina_s0 | 0.9606 | 0.671 | 0.821 |
 | A1_retina_s0 | 0.9638 | 0.839 | 0.978 |
+| A0_26n_s0 | 0.4750 | 0.888 | 0.989 |
+| A1_26n_s0 | 0.4717 | 0.850 | 1.017 |
 
 | Arm (mean over seeds) | FP/scan NLST501 | FP/scan LIDC test |
 |---|---|---|
@@ -37,10 +39,12 @@ Per run, the threshold is the NLST501 false-positive score at rank floor(f x 492
 | A3_11n | 0.955 | 1.093 |
 | A0_retina | 0.671 | 0.821 |
 | A1_retina | 0.839 | 0.978 |
+| A0_26n | 0.888 | 0.989 |
+| A1_26n | 0.850 | 1.017 |
 
 ### Matched at 1.0 FP/scan on NLST501 (threshold fixed inside the bootstrap)
 
-Realised FP/scan per run: A0_11n_s0 1.000, A1_11n_s0 1.000, A2_11n_s0 1.000, A3_11n_s0 1.000, A0_11n_s1 1.000, A1_11n_s1 1.000, A2_11n_s1 1.000, A3_11n_s1 1.000, A0_11n_s2 1.000, A1_11n_s2 1.000, A2_11n_s2 1.000, A3_11n_s2 1.000, A0_retina_s0 1.000, A1_retina_s0 1.000.
+Realised FP/scan per run: A0_11n_s0 1.000, A1_11n_s0 1.000, A2_11n_s0 1.000, A3_11n_s0 1.000, A0_11n_s1 1.000, A1_11n_s1 1.000, A2_11n_s1 1.000, A3_11n_s1 1.000, A0_11n_s2 1.000, A1_11n_s2 1.000, A2_11n_s2 1.000, A3_11n_s2 1.000, A0_retina_s0 1.000, A1_retina_s0 1.000, A0_26n_s0 1.000, A1_26n_s0 1.000.
 
 | Arm | Subsolid sens | Solid sens |
 |---|---|---|
@@ -50,6 +54,8 @@ Realised FP/scan per run: A0_11n_s0 1.000, A1_11n_s0 1.000, A2_11n_s0 1.000, A3_
 | A3_11n | 37.3% | 52.8% |
 | A0_retina | 40.6% | 56.2% |
 | A1_retina | 40.8% | 54.3% |
+| A0_26n | 39.5% | 53.4% |
+| A1_26n | 37.3% | 52.2% |
 
 | Contrast | Subsolid, pp (95% CI) | n | Solid, pp (95% CI) | n |
 |---|---|---|---|---|
@@ -58,10 +64,11 @@ Realised FP/scan per run: A0_11n_s0 1.000, A1_11n_s0 1.000, A2_11n_s0 1.000, A3_
 | A2-A0_11n | -1.2 (-2.9 to +0.4) | 456 | -1.7 (-3.0 to -0.5) | 1154 |
 | A3-A0_11n | -1.8 (-3.7 to +0.3) | 456 | -0.9 (-2.1 to +0.4) | 1154 |
 | A1-A0_retina | +0.2 (-2.8 to +3.3) | 456 | -1.9 (-3.7 to -0.2) | 1154 |
+| A1-A0_26n | -2.2 (-5.5 to +1.0) | 456 | -1.2 (-3.5 to +1.0) | 1154 |
 
 ### Matched at 0.5 FP/scan on NLST501 (threshold fixed inside the bootstrap)
 
-Realised FP/scan per run: A0_11n_s0 0.500, A1_11n_s0 0.500, A2_11n_s0 0.500, A3_11n_s0 0.500, A0_11n_s1 0.500, A1_11n_s1 0.500, A2_11n_s1 0.500, A3_11n_s1 0.500, A0_11n_s2 0.500, A1_11n_s2 0.500, A2_11n_s2 0.500, A3_11n_s2 0.500, A0_retina_s0 0.500, A1_retina_s0 0.500.
+Realised FP/scan per run: A0_11n_s0 0.500, A1_11n_s0 0.500, A2_11n_s0 0.500, A3_11n_s0 0.500, A0_11n_s1 0.500, A1_11n_s1 0.500, A2_11n_s1 0.500, A3_11n_s1 0.500, A0_11n_s2 0.500, A1_11n_s2 0.500, A2_11n_s2 0.500, A3_11n_s2 0.500, A0_retina_s0 0.500, A1_retina_s0 0.500, A0_26n_s0 0.500, A1_26n_s0 0.500.
 
 | Arm | Subsolid sens | Solid sens |
 |---|---|---|
@@ -71,6 +78,8 @@ Realised FP/scan per run: A0_11n_s0 0.500, A1_11n_s0 0.500, A2_11n_s0 0.500, A3_
 | A3_11n | 24.1% | 40.3% |
 | A0_retina | 28.3% | 43.3% |
 | A1_retina | 25.7% | 41.4% |
+| A0_26n | 28.5% | 43.9% |
+| A1_26n | 28.5% | 41.9% |
 
 | Contrast | Subsolid, pp (95% CI) | n | Solid, pp (95% CI) | n |
 |---|---|---|---|---|
@@ -79,6 +88,7 @@ Realised FP/scan per run: A0_11n_s0 0.500, A1_11n_s0 0.500, A2_11n_s0 0.500, A3_
 | A2-A0_11n | -2.5 (-4.2 to -0.7) | 456 | -2.1 (-3.2 to -0.9) | 1154 |
 | A3-A0_11n | -1.5 (-3.5 to +0.4) | 456 | -1.3 (-2.4 to -0.2) | 1154 |
 | A1-A0_retina | -2.6 (-5.1 to -0.2) | 456 | -1.9 (-3.7 to -0.2) | 1154 |
+| A1-A0_26n | +0.0 (-3.3 to +3.2) | 456 | -2.1 (-4.2 to +0.1) | 1154 |
 
 ### FROC / CPM differences (prespecified secondary 4, already in results/analysis.json; pointer only)
 
@@ -90,6 +100,7 @@ Realised FP/scan per run: A0_11n_s0 0.500, A1_11n_s0 0.500, A2_11n_s0 0.500, A3_
 | A3-A0_11n | -0.0090 (-0.0168 to -0.0003) | -0.0148 (-0.0290 to +0.0029) |
 | A3-A2_11n | +0.0080 (-0.0087 to +0.0251) | -0.0074 (-0.0211 to +0.0100) |
 | A1-A0_retina | -0.0110 (-0.0219 to -0.0023) | +0.0036 (-0.0343 to +0.0243) |
+| A1-A0_26n | -0.0167 (-0.0306 to +0.0013) | -0.0133 (-0.0423 to +0.0109) |
 
 Source: results/analysis.json -> cpm.<set>.arm_differences (prespecified secondary 4; FROC thresholds re-derived within each resample); all reference nodules, not type-specific.
 
@@ -144,6 +155,7 @@ Band [-800.0, -300.0] HU; source: manuscript/draft_v1.md (Introduction: 'between
 | A1_11n_s0 | 0.448 | 1.25 | 0.393 | 12.33 | -1.399 (-1000) - 10.931 (400) | False |
 | A1_11n_s1 | 0.453 | 1.27 | 0.376 | 11.47 | -2.189 (-1000) - 9.280 (400) | False |
 | A1_11n_s2 | 0.452 | 1.27 | 0.389 | 11.78 | -1.062 (-1000) - 10.715 (400) | False |
+| A1_26n_s0 | 0.444 | 1.24 | 0.389 | 7.45 | -0.637 (-1000) - 6.809 (400) | False |
 | A1_retina_s0 | 0.452 | 1.26 | 0.423 | 3.44 | -1.024 (-1000) - 2.418 (400) | False |
 
 YOLO11n mean over seeds: band share 0.451 (SD 0.003) vs 0.357 linear; global gain 11.86.
@@ -175,4 +187,4 @@ Joint A0 + A1 model (YOLO11n): vessel-contact x A1 interaction OR 0.98 (0.85-1.1
 - Matched-FP thresholds are derived on NLST501 (the test set) and are therefore optimistic for absolute sensitivity; they serve only to compare arms at equal FP burden.
 - Unknown-type NLST501 nodules (2 under the locked labels) enter no type contrast.
 
-Runtime: 24.5 s (CPU, single process).
+Runtime: 27.5 s (CPU, single process).

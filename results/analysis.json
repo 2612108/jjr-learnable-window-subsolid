@@ -1,6 +1,6 @@
 {
  "protocol": "protocol/Protocol_v1.md (v1 + Amendments 1-2 + operational note + RetinaNet settings)",
- "generated": "2026-12-18T15:47:05",
+ "generated": "2026-12-19T17:11:12",
  "n_boot": 10000,
  "bootstrap_seed": 15,
  "runs_available": [
@@ -17,12 +17,11 @@
   "A2_11n_s2",
   "A3_11n_s2",
   "A0_retina_s0",
-  "A1_retina_s0"
- ],
- "runs_missing": [
+  "A1_retina_s0",
   "A0_26n_s0",
   "A1_26n_s0"
  ],
+ "runs_missing": [],
  "data": {
   "lidc_val": {
    "n_scans": 89,
@@ -140,6 +139,18 @@
    "fp_per_scan_lidc_val": 1.0,
    "fp_per_scan_lidc_test": 0.9776536312849162,
    "fp_per_scan_nlst501": 0.8394308943089431
+  },
+  "A0_26n_s0": {
+   "threshold": 0.4749500751495361,
+   "fp_per_scan_lidc_val": 1.0,
+   "fp_per_scan_lidc_test": 0.9888268156424581,
+   "fp_per_scan_nlst501": 0.8882113821138211
+  },
+  "A1_26n_s0": {
+   "threshold": 0.4716700315475464,
+   "fp_per_scan_lidc_val": 1.0,
+   "fp_per_scan_lidc_test": 1.0167597765363128,
+   "fp_per_scan_nlst501": 0.8495934959349594
   }
  },
  "sensitivity_at_op": {
@@ -425,6 +436,98 @@
      "ci": [
       0.7347,
       0.8406
+     ]
+    }
+   },
+   "A0_26n": {
+    "runs": [
+     "A0_26n_s0"
+    ],
+    "complete": true,
+    "subsolid": {
+     "n": 36,
+     "est": 0.75,
+     "ci": [
+      0.6122,
+      0.8966
+     ]
+    },
+    "solid": {
+     "n": 201,
+     "est": 0.8408,
+     "ci": [
+      0.788,
+      0.8913
+     ]
+    },
+    "nonsolid": {
+     "n": 22,
+     "est": 0.6364,
+     "ci": [
+      0.4615,
+      0.8333
+     ]
+    },
+    "partsolid": {
+     "n": 14,
+     "est": 0.9286,
+     "ci": [
+      0.75,
+      1.0
+     ]
+    },
+    "all": {
+     "n": 237,
+     "est": 0.827,
+     "ci": [
+      0.7764,
+      0.875
+     ]
+    }
+   },
+   "A1_26n": {
+    "runs": [
+     "A1_26n_s0"
+    ],
+    "complete": true,
+    "subsolid": {
+     "n": 36,
+     "est": 0.6667,
+     "ci": [
+      0.5161,
+      0.8214
+     ]
+    },
+    "solid": {
+     "n": 201,
+     "est": 0.796,
+     "ci": [
+      0.745,
+      0.8458
+     ]
+    },
+    "nonsolid": {
+     "n": 22,
+     "est": 0.5455,
+     "ci": [
+      0.3529,
+      0.7391
+     ]
+    },
+    "partsolid": {
+     "n": 14,
+     "est": 0.8571,
+     "ci": [
+      0.6248,
+      1.0
+     ]
+    },
+    "all": {
+     "n": 237,
+     "est": 0.7764,
+     "ci": [
+      0.729,
+      0.823
      ]
     }
    }
@@ -713,6 +816,98 @@
       0.4893
      ]
     }
+   },
+   "A0_26n": {
+    "runs": [
+     "A0_26n_s0"
+    ],
+    "complete": true,
+    "subsolid": {
+     "n": 456,
+     "est": 0.3816,
+     "ci": [
+      0.3311,
+      0.4311
+     ]
+    },
+    "solid": {
+     "n": 1154,
+     "est": 0.5208,
+     "ci": [
+      0.4893,
+      0.552
+     ]
+    },
+    "nonsolid": {
+     "n": 91,
+     "est": 0.3736,
+     "ci": [
+      0.2727,
+      0.4694
+     ]
+    },
+    "partsolid": {
+     "n": 365,
+     "est": 0.3836,
+     "ci": [
+      0.3298,
+      0.4377
+     ]
+    },
+    "all": {
+     "n": 1612,
+     "est": 0.482,
+     "ci": [
+      0.4555,
+      0.5087
+     ]
+    }
+   },
+   "A1_26n": {
+    "runs": [
+     "A1_26n_s0"
+    ],
+    "complete": true,
+    "subsolid": {
+     "n": 456,
+     "est": 0.3465,
+     "ci": [
+      0.2982,
+      0.3951
+     ]
+    },
+    "solid": {
+     "n": 1154,
+     "est": 0.5026,
+     "ci": [
+      0.4701,
+      0.5343
+     ]
+    },
+    "nonsolid": {
+     "n": 91,
+     "est": 0.2967,
+     "ci": [
+      0.1954,
+      0.3929
+     ]
+    },
+    "partsolid": {
+     "n": 365,
+     "est": 0.3589,
+     "ci": [
+      0.3056,
+      0.4125
+     ]
+    },
+    "all": {
+     "n": 1612,
+     "est": 0.4591,
+     "ci": [
+      0.4313,
+      0.4866
+     ]
+    }
    }
   }
  },
@@ -946,6 +1141,38 @@
      "sens_a": 0.789,
      "sens_b": 0.7932
     }
+   },
+   "A1-A0_26n": {
+    "subsolid": {
+     "n": 36,
+     "est": -0.0833,
+     "ci": [
+      -0.2,
+      0.0
+     ],
+     "sens_a": 0.6667,
+     "sens_b": 0.75
+    },
+    "solid": {
+     "n": 201,
+     "est": -0.0448,
+     "ci": [
+      -0.0939,
+      0.0
+     ],
+     "sens_a": 0.796,
+     "sens_b": 0.8408
+    },
+    "all": {
+     "n": 237,
+     "est": -0.0506,
+     "ci": [
+      -0.0945,
+      -0.0085
+     ],
+     "sens_a": 0.7764,
+     "sens_b": 0.827
+    }
    }
   },
   "nlst501": {
@@ -1139,6 +1366,38 @@
      ],
      "sens_a": 0.4634,
      "sens_b": 0.4553
+    }
+   },
+   "A1-A0_26n": {
+    "subsolid": {
+     "n": 456,
+     "est": -0.0351,
+     "ci": [
+      -0.0698,
+      0.0
+     ],
+     "sens_a": 0.3465,
+     "sens_b": 0.3816
+    },
+    "solid": {
+     "n": 1154,
+     "est": -0.0182,
+     "ci": [
+      -0.0388,
+      0.0018
+     ],
+     "sens_a": 0.5026,
+     "sens_b": 0.5208
+    },
+    "all": {
+     "n": 1612,
+     "est": -0.023,
+     "ci": [
+      -0.041,
+      -0.0051
+     ],
+     "sens_a": 0.4591,
+     "sens_b": 0.482
     }
    }
   }
@@ -1676,6 +1935,28 @@
      "sens_a": 0.8571,
      "sens_b": 0.8571
     }
+   },
+   "A1-A0_26n": {
+    "nonsolid": {
+     "n": 22,
+     "est": -0.0909,
+     "ci": [
+      -0.25,
+      0.0
+     ],
+     "sens_a": 0.5455,
+     "sens_b": 0.6364
+    },
+    "partsolid": {
+     "n": 14,
+     "est": -0.0714,
+     "ci": [
+      -0.25,
+      0.0
+     ],
+     "sens_a": 0.8571,
+     "sens_b": 0.9286
+    }
    }
   },
   "nlst501": {
@@ -2210,6 +2491,28 @@
      "sens_a": 0.3616,
      "sens_b": 0.3644
     }
+   },
+   "A1-A0_26n": {
+    "nonsolid": {
+     "n": 91,
+     "est": -0.0769,
+     "ci": [
+      -0.1463,
+      -0.019
+     ],
+     "sens_a": 0.2967,
+     "sens_b": 0.3736
+    },
+    "partsolid": {
+     "n": 365,
+     "est": -0.0247,
+     "ci": [
+      -0.0638,
+      0.015
+     ],
+     "sens_a": 0.3589,
+     "sens_b": 0.3836
+    }
    }
   }
  },
@@ -2467,6 +2770,42 @@
      ],
      "fp_per_scan_at_op": 0.9777,
      "sens_at_op": 0.789
+    },
+    "A0_26n_s0": {
+     "froc": {
+      "0.125": 0.5021,
+      "0.25": 0.5823,
+      "0.5": 0.7173,
+      "1": 0.827,
+      "2": 0.8608,
+      "4": 0.8987,
+      "8": 0.9409
+     },
+     "cpm": 0.7613,
+     "cpm_ci": [
+      0.7143,
+      0.8097
+     ],
+     "fp_per_scan_at_op": 0.9888,
+     "sens_at_op": 0.827
+    },
+    "A1_26n_s0": {
+     "froc": {
+      "0.125": 0.5148,
+      "0.25": 0.6287,
+      "0.5": 0.7046,
+      "1": 0.7679,
+      "2": 0.827,
+      "4": 0.8776,
+      "8": 0.9156
+     },
+     "cpm": 0.748,
+     "cpm_ci": [
+      0.698,
+      0.7941
+     ],
+     "fp_per_scan_at_op": 1.0168,
+     "sens_at_op": 0.7764
     }
    },
    "per_arm": {
@@ -2603,6 +2942,48 @@
       0.7834
      ],
      "fp_per_scan_at_op": 0.9777
+    },
+    "A0_26n": {
+     "runs": [
+      "A0_26n_s0"
+     ],
+     "complete": true,
+     "froc": {
+      "0.125": 0.5021,
+      "0.25": 0.5823,
+      "0.5": 0.7173,
+      "1": 0.827,
+      "2": 0.8608,
+      "4": 0.8987,
+      "8": 0.9409
+     },
+     "cpm": 0.7613,
+     "cpm_ci": [
+      0.7143,
+      0.8097
+     ],
+     "fp_per_scan_at_op": 0.9888
+    },
+    "A1_26n": {
+     "runs": [
+      "A1_26n_s0"
+     ],
+     "complete": true,
+     "froc": {
+      "0.125": 0.5148,
+      "0.25": 0.6287,
+      "0.5": 0.7046,
+      "1": 0.7679,
+      "2": 0.827,
+      "4": 0.8776,
+      "8": 0.9156
+     },
+     "cpm": 0.748,
+     "cpm_ci": [
+      0.698,
+      0.7941
+     ],
+     "fp_per_scan_at_op": 1.0168
     }
    },
    "arm_differences": {
@@ -2646,6 +3027,13 @@
      "ci": [
       -0.0343,
       0.0243
+     ]
+    },
+    "A1-A0_26n": {
+     "est": -0.0133,
+     "ci": [
+      -0.0423,
+      0.0109
      ]
     }
    }
@@ -2903,6 +3291,42 @@
      ],
      "fp_per_scan_at_op": 0.8394,
      "sens_at_op": 0.4634
+    },
+    "A0_26n_s0": {
+     "froc": {
+      "0.125": 0.1855,
+      "0.25": 0.2816,
+      "0.5": 0.3964,
+      "1": 0.495,
+      "2": 0.5837,
+      "4": 0.6569,
+      "8": 0.7345
+     },
+     "cpm": 0.4762,
+     "cpm_ci": [
+      0.4357,
+      0.5127
+     ],
+     "fp_per_scan_at_op": 0.8882,
+     "sens_at_op": 0.482
+    },
+    "A1_26n_s0": {
+     "froc": {
+      "0.125": 0.1998,
+      "0.25": 0.2717,
+      "0.5": 0.3815,
+      "1": 0.4801,
+      "2": 0.5583,
+      "4": 0.6328,
+      "8": 0.6923
+     },
+     "cpm": 0.4595,
+     "cpm_ci": [
+      0.4281,
+      0.4944
+     ],
+     "fp_per_scan_at_op": 0.8496,
+     "sens_at_op": 0.4591
     }
    },
    "per_arm": {
@@ -3039,6 +3463,48 @@
       0.5248
      ],
      "fp_per_scan_at_op": 0.8394
+    },
+    "A0_26n": {
+     "runs": [
+      "A0_26n_s0"
+     ],
+     "complete": true,
+     "froc": {
+      "0.125": 0.1855,
+      "0.25": 0.2816,
+      "0.5": 0.3964,
+      "1": 0.495,
+      "2": 0.5837,
+      "4": 0.6569,
+      "8": 0.7345
+     },
+     "cpm": 0.4762,
+     "cpm_ci": [
+      0.4357,
+      0.5127
+     ],
+     "fp_per_scan_at_op": 0.8882
+    },
+    "A1_26n": {
+     "runs": [
+      "A1_26n_s0"
+     ],
+     "complete": true,
+     "froc": {
+      "0.125": 0.1998,
+      "0.25": 0.2717,
+      "0.5": 0.3815,
+      "1": 0.4801,
+      "2": 0.5583,
+      "4": 0.6328,
+      "8": 0.6923
+     },
+     "cpm": 0.4595,
+     "cpm_ci": [
+      0.4281,
+      0.4944
+     ],
+     "fp_per_scan_at_op": 0.8496
     }
    },
    "arm_differences": {
@@ -3082,6 +3548,13 @@
      "ci": [
       -0.0219,
       -0.0023
+     ]
+    },
+    "A1-A0_26n": {
+     "est": -0.0167,
+     "ci": [
+      -0.0306,
+      0.0013
      ]
     }
    }
@@ -3419,7 +3892,14 @@
    "s_per_epoch_median": 343.165,
    "train_s_total_from_log": 30627.21,
    "resumed": true,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": {
+    "median": 3.993,
+    "iqr": [
+     3.827,
+     4.106
+    ],
+    "n_scans": 20
+   }
   },
   "A1_11n_s0": {
    "params_total": 2604892,
@@ -3431,7 +3911,14 @@
    "s_per_epoch_median": 348.945,
    "train_s_total_from_log": 25772.2,
    "resumed": true,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": {
+    "median": 3.823,
+    "iqr": [
+     3.56,
+     3.988
+    ],
+    "n_scans": 20
+   }
   },
   "A2_11n_s0": {
    "params_total": 2604958,
@@ -3443,7 +3930,14 @@
    "s_per_epoch_median": 335.65,
    "train_s_total_from_log": 27714.6,
    "resumed": false,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": {
+    "median": 3.762,
+    "iqr": [
+     3.504,
+     3.904
+    ],
+    "n_scans": 20
+   }
   },
   "A3_11n_s0": {
    "params_total": 2604913,
@@ -3455,7 +3949,14 @@
    "s_per_epoch_median": 228.39,
    "train_s_total_from_log": 15573.6,
    "resumed": false,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": {
+    "median": 3.439,
+    "iqr": [
+     3.192,
+     3.603
+    ],
+    "n_scans": 20
+   }
   },
   "A0_11n_s1": {
    "params_total": 2604883,
@@ -3467,7 +3968,7 @@
    "s_per_epoch_median": 334.7,
    "train_s_total_from_log": 22850.0,
    "resumed": false,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": "not measured"
   },
   "A1_11n_s1": {
    "params_total": 2604892,
@@ -3479,7 +3980,7 @@
    "s_per_epoch_median": 337.1,
    "train_s_total_from_log": 20781.9,
    "resumed": false,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": "not measured"
   },
   "A2_11n_s1": {
    "params_total": 2604958,
@@ -3491,7 +3992,7 @@
    "s_per_epoch_median": 339.7,
    "train_s_total_from_log": 20736.8,
    "resumed": false,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": "not measured"
   },
   "A3_11n_s1": {
    "params_total": 2604913,
@@ -3503,7 +4004,7 @@
    "s_per_epoch_median": 232.6,
    "train_s_total_from_log": 17848.6,
    "resumed": false,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": "not measured"
   },
   "A0_11n_s2": {
    "params_total": 2604883,
@@ -3515,7 +4016,7 @@
    "s_per_epoch_median": 351.03,
    "train_s_total_from_log": 30872.3,
    "resumed": false,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": "not measured"
   },
   "A1_11n_s2": {
    "params_total": 2604892,
@@ -3527,7 +4028,7 @@
    "s_per_epoch_median": 378.0,
    "train_s_total_from_log": 22105.6,
    "resumed": false,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": "not measured"
   },
   "A2_11n_s2": {
    "params_total": 2604958,
@@ -3539,7 +4040,7 @@
    "s_per_epoch_median": 358.8,
    "train_s_total_from_log": 25946.5,
    "resumed": false,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": "not measured"
   },
   "A3_11n_s2": {
    "params_total": 2604913,
@@ -3551,7 +4052,7 @@
    "s_per_epoch_median": 237.995,
    "train_s_total_from_log": 15812.0,
    "resumed": false,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": "not measured"
   },
   "A0_retina_s0": {
    "params_total": 20902741,
@@ -3561,7 +4062,14 @@
    "train_s_run_info": 32991,
    "iterations": 40000,
    "s_per_1000_iterations": 824.775,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": {
+    "median": 20.276,
+    "iqr": [
+     17.417,
+     22.884
+    ],
+    "n_scans": 20
+   }
   },
   "A1_retina_s0": {
    "params_total": 20902750,
@@ -3571,7 +4079,52 @@
    "train_s_run_info": 39506,
    "iterations": 40000,
    "s_per_1000_iterations": 987.65,
-   "inference_s_per_scan": "not measured (needs one controlled GPU run; protocol section 7 Descriptive)"
+   "inference_s_per_scan": {
+    "median": 26.079,
+    "iqr": [
+     22.839,
+     29.151
+    ],
+    "n_scans": 20
+   }
+  },
+  "A0_26n_s0": {
+   "params_total": 2533886,
+   "params_adapter_trainable": 0,
+   "gflops": 3.7278,
+   "gflops_input": "1 x C x 512 x 512 slice stack",
+   "train_s_run_info": 21740,
+   "epochs_run": 61,
+   "s_per_epoch_median": 354.62,
+   "train_s_total_from_log": 21670.1,
+   "resumed": false,
+   "inference_s_per_scan": {
+    "median": 3.861,
+    "iqr": [
+     3.594,
+     4.005
+    ],
+    "n_scans": 20
+   }
+  },
+  "A1_26n_s0": {
+   "params_total": 2533895,
+   "params_adapter_trainable": 9,
+   "gflops": 3.7278,
+   "gflops_input": "1 x C x 512 x 512 slice stack",
+   "train_s_run_info": 26677,
+   "epochs_run": 77,
+   "s_per_epoch_median": 345.5,
+   "train_s_total_from_log": 26616.4,
+   "resumed": false,
+   "inference_s_per_scan": {
+    "median": 3.814,
+    "iqr": [
+     3.537,
+     3.959
+    ],
+    "n_scans": 20
+   }
   }
  },
  "transfer_functions_A1": {
@@ -3626,6 +4179,19 @@
     0.4831201434135437
    ],
    "b": -1.023490071296692
+  },
+  "A1_26n_s0": {
+   "w": [
+    1.3154296875,
+    1.228515625,
+    1.0107421875,
+    1.2451171875,
+    0.59521484375,
+    1.5390625,
+    -0.53369140625,
+    1.044921875
+   ],
+   "b": -0.63671875
   }
  },
  "notes": [
@@ -3640,6 +4206,6 @@
   "statsmodels is not installed in ~/paper13/venv or ~/paper_fm/venv; the GEE uses the statsmodels 0.15.0 copy already in ~/paper12/pylib (PYTHONPATH, as in ~/paper13/src/analyze.py). Nothing was installed.",
   "GEE arms: the protocol says 'arm x subsolid' without listing arms; fitted for A0+A1 (primary contrast) and for all four YOLO11n arms.",
   "Transfer-function figure: ground-glass band -800 to -300 HU from protocol section 1; the protocol gives no solid-tissue band, so -100 to +100 HU (soft tissue) was used. YOLO11n A1 uses the best.pt EMA weights.",
-  "Training time per epoch = median epoch duration from runs/<run>/results.csv (cumulative 'time' column, reset handled for resumed runs); run_info.json train_s covers only the post-resume part for A0_11n_s0 and A1_11n_s0. Inference time per scan needs a controlled GPU run: not measured."
+  "Training time per epoch = median epoch duration from runs/<run>/results.csv (cumulative 'time' column, reset handled for resumed runs); run_info.json train_s covers only the post-resume part for A0_11n_s0 and A1_11n_s0. Inference time per scan (seed 0 runs only) from results/timing.json (src/timing.py: one controlled run on the RTX 3060, same 20 NLST501 scans after 2 warm-up scans, median and IQR)."
  ]
 }

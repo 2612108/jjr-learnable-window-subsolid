@@ -14,6 +14,11 @@
   "params_adapter_trainable": 0,
   "gflops_512": 4.10509312
  },
+ "A0_26n_s0": {
+  "params_total": 2533886,
+  "params_adapter_trainable": 0,
+  "gflops_512": 3.727785984
+ },
  "A1_11n_s0": {
   "params_total": 2604892,
   "params_adapter_trainable": 9,
@@ -61,6 +66,22 @@
    1.4736328125
   ],
   "a1_b": -1.0615234375
+ },
+ "A1_26n_s0": {
+  "params_total": 2533895,
+  "params_adapter_trainable": 9,
+  "gflops_512": 3.727785984,
+  "a1_w": [
+   1.3154296875,
+   1.228515625,
+   1.0107421875,
+   1.2451171875,
+   0.59521484375,
+   1.5390625,
+   -0.53369140625,
+   1.044921875
+  ],
+  "a1_b": -0.63671875
  },
  "A2_11n_s0": {
   "params_total": 2604958,

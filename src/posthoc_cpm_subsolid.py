@@ -41,7 +41,7 @@ def main():
             res["per_run"][run] = dict(froc=dict(zip(map(str, A.FPS), map(A.r4, pt))), cpm=A.r4(np.mean(pt)), cpm_ci=[A.r4(v) for v in A.ci(bt.mean(1))])
             print(s, run, "subsolid CPM %.4f  all CPM %.4f" % (np.mean(pt), np.mean(pa)), flush=True)
         armb = {}
-        for det, arms in (("11n", A.ARMS11), ("retina", ["A0", "A1"])):
+        for det, arms in (("11n", A.ARMS11), ("retina", ["A0", "A1"]), ("26n", ["A0", "A1"])):
             for a in arms:
                 rs = [f"{a}_{det}_s{x}" for x in (A.SEEDS11 if det == "11n" else [0])]
                 if not all(r in boots for r in rs): continue
@@ -49,7 +49,7 @@ def main():
                 bt = np.mean([boots[r] for r in rs], 0); armb[f"{a}_{det}"] = bt
                 res["per_arm"][f"{a}_{det}"] = dict(runs=rs, froc=dict(zip(map(str, A.FPS), map(A.r4, pts))), cpm=A.r4(pts.mean()),
                                                     cpm_ci=[A.r4(v) for v in A.ci(bt.mean(1))])
-        for det, prs in (("11n", [("A1", "A0"), ("A2", "A0"), ("A2", "A1"), ("A3", "A0")]), ("retina", [("A1", "A0")])):
+        for det, prs in (("11n", [("A1", "A0"), ("A2", "A0"), ("A2", "A1"), ("A3", "A0")]), ("retina", [("A1", "A0")]), ("26n", [("A1", "A0")])):
             for a, b in prs:
                 ka, kb = f"{a}_{det}", f"{b}_{det}"
                 if ka in armb and kb in armb:
