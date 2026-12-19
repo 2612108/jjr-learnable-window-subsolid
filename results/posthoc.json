@@ -1,6 +1,6 @@
 {
  "label": "POST HOC (not prespecified; requested by a mock reviewer; descriptive, does not change the protocol H1 decision)",
- "generated": "2026-12-18T23:36:43",
+ "generated": "2026-12-19T00:05:18",
  "script": "src/posthoc.py",
  "n_boot": 10000,
  "bootstrap_seed": 15,
@@ -1444,5 +1444,5 @@
   "Matched-FP thresholds are derived on NLST501 (the test set) and are therefore optimistic for absolute sensitivity; they serve only to compare arms at equal FP burden.",
   "Unknown-type NLST501 nodules (2 under the locked labels) enter no type contrast."
  ],
- "runtime_s": 24.2
+ "runtime_s": 24.5
 }

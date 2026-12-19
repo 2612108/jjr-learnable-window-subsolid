@@ -431,8 +431,8 @@ def figures(froc_curves, tf, res):
     lo, hi, K = -1000.0, 400.0, 8; step = (hi - lo) / K; bank = [(lo + i * step, lo + (i + 1) * step) for i in range(K)]
     hu = np.linspace(-1100, 500, 641); ramps = np.stack([np.clip((hu - a) / (b - a), 0, 1) for a, b in bank], 0)
     fig, ax = plt.subplots(figsize=(FS.W_IN, 4.1))
-    ax.axvspan(-800, -300, fc=_tint(OKABE["sky"]), hatch="//", ec=OKABE["blue"], lw=0, label="Ground glass, -800 to -300 HU")
-    ax.axvspan(-100, 100, fc=_tint(OKABE["orange"]), hatch="\\\\", ec=OKABE["verm"], lw=0, label="Solid soft tissue, -100 to 100 HU")
+    ax.axvspan(-800, -300, fc=_tint(OKABE["sky"]), hatch="//", ec=OKABE["blue"], lw=0, label="Ground glass, \u2212800 to \u2212300 HU")
+    ax.axvspan(-100, 100, fc=_tint(OKABE["orange"]), hatch="\\\\", ec=OKABE["verm"], lw=0, label="Solid soft tissue, \u2212100 to 100 HU")
     ax.plot(hu, np.clip((hu + 1000) / 1400, 0, 1), color=OKABE["black"], lw=1.8, ls="-", label="A0 fixed lung window (= A1 at start)")
     sty = [(OKABE["verm"], "--", "o"), (OKABE["blue"], "-.", "s"), (OKABE["green"], ":", "^")]
     yolo = [r for r in sorted(tf) if "_11n_" in r]
@@ -444,6 +444,8 @@ def figures(froc_curves, tf, res):
             y = (np.array(tf[r]["w"])[:, None] * ramps).sum(0) + tf[r]["b"]
             ax.plot(hu, y, color=OKABE["purple"], ls=(0, (5, 1, 1, 1, 1, 1)), lw=1.4, marker="P", markevery=40, ms=4.5, label="A1 RetinaNet 3D seed 0")
     ax.set_xlabel("CT number (HU)"); ax.set_ylabel("Adapter output\n(input of the pretrained first layer)")
+    ax.set_xlim(-1000, 400); tk = list(range(-1000, 401, 200)); ax.set_xticks(tk); ax.set_xticklabels([f"{t}".replace("-", "\u2212") for t in tk])  # JJR: -1000..400 HU, true minus
+    from matplotlib.ticker import FuncFormatter; ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace("-", "\u2212")))
     ax.grid(color="0.82"); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, frameon=False, handlelength=3.2)  # JJR: no in-figure title
     fig.tight_layout()
     for ext in ("png", "pdf"): fig.savefig(f"{FIG}/a1_transfer_functions.{ext}", dpi=300)

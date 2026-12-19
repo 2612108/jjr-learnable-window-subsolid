@@ -1,6 +1,6 @@
 # Bài 15 - POST HOC sensitivity analyses
 
-**POST HOC (not prespecified; requested by a mock reviewer; descriptive, does not change the protocol H1 decision).** None of these analyses is in protocol/Protocol_v1.md or its amendments. Generated 2026-12-18T23:36:43 by `src/posthoc.py` from existing detector outputs only. Paired participant-level bootstrap, 10,000 resamples, seed 15, same resample matrix as src/analysis.py. Differences in percentage points (pp), 95% percentile CIs.
+**POST HOC (not prespecified; requested by a mock reviewer; descriptive, does not change the protocol H1 decision).** None of these analyses is in protocol/Protocol_v1.md or its amendments. Generated 2026-12-19T00:05:18 by `src/posthoc.py` from existing detector outputs only. Paired participant-level bootstrap, 10,000 resamples, seed 15, same resample matrix as src/analysis.py. Differences in percentage points (pp), 95% percentile CIs.
 
 ## Check
 
@@ -175,4 +175,4 @@ Joint A0 + A1 model (YOLO11n): vessel-contact x A1 interaction OR 0.98 (0.85-1.1
 - Matched-FP thresholds are derived on NLST501 (the test set) and are therefore optimistic for absolute sensitivity; they serve only to compare arms at equal FP burden.
 - Unknown-type NLST501 nodules (2 under the locked labels) enter no type contrast.
 
-Runtime: 24.2 s (CPU, single process).
+Runtime: 24.5 s (CPU, single process).

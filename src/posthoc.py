@@ -247,12 +247,9 @@ def main():
 
 # ---------------------------------------------------------------------------------------------------------------------------- figure
 def tf_figure(hu, y0, curves, yolo):
-    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt, matplotlib.font_manager as fm
-    f = os.path.expanduser("~/.config/Ultralytics/Arial.ttf")
-    if os.path.exists(f): fm.fontManager.addfont(f); fam = fm.FontProperties(fname=f).get_name()
-    else: fam = "DejaVu Sans"; NOTES.append("Arial.ttf not found; figure used DejaVu Sans.")
-    plt.rcParams.update({"font.family": fam, "font.size": 8, "axes.labelsize": 9, "legend.fontsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8,
-                         "pdf.fonttype": 42})
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    from matplotlib.ticker import FuncFormatter
+    import figstyle as FS; FS.apply(8)  # JJR: Arial/Liberation Sans 8 pt (same style as Figs 1-5)
     O = A.OKABE
     fig, ax = plt.subplots(figsize=(84 / 25.4, 100 / 25.4))
     ax.axvspan(*GG_BAND, color=O["sky"], alpha=0.25, hatch="//", ec=O["blue"], lw=0, label="Ground glass band")
@@ -265,8 +262,9 @@ def tf_figure(hu, y0, curves, yolo):
         if "retina" in r:
             y = curves[r]; ax.plot(hu, y, color=O["purple"], ls=(0, (5, 1, 1, 1, 1, 1)), lw=1.3, marker="P", markevery=140, ms=3.5,
                                    label=f"A1 RetinaNet 3D ({A.r4(y[i3] - y[i8]):.3f})")
-    ax.set_xlim(-1000, 400); ax.set_ylim(-0.03, 1.03); ax.set_xticks(range(-1000, 401, 200))
-    ax.set_xlabel("CT number (HU)"); ax.set_ylabel("Normalised adapter output (0–1)"); ax.grid(alpha=0.3, lw=0.5)
+    ax.set_xlim(-1000, 400); ax.set_ylim(-0.03, 1.03); tk = list(range(-1000, 401, 200)); ax.set_xticks(tk); ax.set_xticklabels([f"{t}".replace("-", "\u2212") for t in tk])
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace("-", "\u2212")))
+    ax.set_xlabel("CT number (HU)"); ax.set_ylabel("Normalized adapter output (0–1)"); ax.grid(alpha=0.3, lw=0.5)
     ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.17), ncol=2, frameon=False, fontsize=8, handlelength=2.4, columnspacing=0.8, labelspacing=0.3,
               title="Share of output range in the ground-glass band in brackets", title_fontsize=8)
     fig.tight_layout(pad=0.3)

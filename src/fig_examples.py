@@ -75,7 +75,6 @@ def draw(pick, C, thr, out):
         ax.text(HALF - 9, HALF - 5.5, "10 mm", color="white", ha="center", va="bottom", fontsize=8)
         ax.text(-HALF + 2, -HALF + 2, "abcdefgh"[i], color="white", fontsize=10, fontweight="bold", ha="left", va="top")
         ax.set_xlim(-HALF, HALF); ax.set_ylim(HALF, -HALF); ax.set_xticks([]); ax.set_yticks([])
-        ax.set_title(label(name, r.type), fontsize=8, pad=3)
     for ax in list(axs.flat)[n:]: ax.axis("off")
     hs = [plt.Line2D([], [], color=COLR["ref"], marker="o", ms=9, mfc="none", mec=COLR["ref"], linestyle="none"),
           plt.Line2D([], [], color=COLR["A0"], marker="s", ms=8, mfc="none", mew=1.1, linestyle="none"),

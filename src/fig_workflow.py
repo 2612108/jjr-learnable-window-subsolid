@@ -56,7 +56,7 @@ T(114.5, 143, "CT number (HU).  3 slices × 8 windows = 24 channels;\nthe mean o
 
 # c adapters ---------------------------------------------------------------------------------------------------------------
 panel("c", 1, 71, 117, 62, "Intensity front-end: four arms, same detector")
-cw = 26.4; names = (("A0", "Fixed lung\nwindow", "0 trainable\n(baseline)"), ("A1", "Learned\nwindow", "8 weights +\n1 bias\n(proposed)"),
+cw = 26.4; names = (("A0", "Fixed lung\nwindow", "0 trainable\n(baseline)"), ("A1", "Learnable\nwindow", "8 weights +\n1 bias"),
                     ("A2", "Free 24-to-3\nmixing", "72 weights +\n3 biases"), ("A3", "Three fixed\nwindows", "9-to-3 mixing:\n27 weights +\n3 biases"))
 for k, (a, t, p) in enumerate(names):
     x = 4.3 + k * (cw + 1.6); main = a == "A1"
@@ -97,12 +97,12 @@ T(15, 25.5, "Link boxes across\nslices into 3D\ncandidates"); T(15, 9.5, "Traine
 arr((27.6, 30.2), (30.6, 30.2), COL["e"])
 box(31, 46, 37.5, 12.5, "LIDC validation,\n89 scans: set 1 false\npositive per scan", COL["e"])
 arr((42, 46), (42, 36.6), COL["e"]); T(44, 41.3, "threshold\nfrozen", ha="left", color=MUT)
-box(31, 24, 37.5, 12.5, "Main test: NLST,\n492 scans, 1,612\nreference nodules", COL["e"], fill="#fbe4ec", weight="bold")
+box(31, 24, 37.5, 12.5, "Main test: NLST501,\n492 scans, 1,612\nreference nodules", COL["e"], fill="#fbe4ec", weight="bold")
 box(31, 5, 37.5, 10, "Second test: LIDC,\n179 scans", COL["e"])
 arr((49.75, 24), (49.75, 15), COL["e"], st="-", lw=0.8)
 
 # f evaluation -------------------------------------------------------------------------------------------------------------
-panel("f", 74, 1, 99, 66, "A1 versus A0 by nodule type on NLST")
+panel("f", 74, 1, 99, 66, "A1 versus A0 by nodule type on NLST501")
 for (k, t, n), x in zip(((NS, "Nonsolid", 91), (PS, "Part-solid", 365), (SO, "Solid", 1154)), (78, 97, 118)):
     im(x, 37.5, 16, 16, crop(stack(k[0])[1], k[1], k[2]), ec=COL["f"], lw=1); T(x + 8, 34.2, t, weight="bold"); T(x + 8, 30.6, f"n = {n:,}", color=MUT)
 bg.plot([78, 78, 113, 113], [27.6, 26.6, 26.6, 27.6], color=COL["f"], lw=0.9); bg.plot([118, 118, 134, 134], [27.6, 26.6, 26.6, 27.6], color=COL["f"], lw=0.9)
