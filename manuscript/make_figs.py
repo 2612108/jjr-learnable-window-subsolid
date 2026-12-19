@@ -32,6 +32,16 @@ mfig.Figure.tight_layout = tight
 A.figures(froc, tf, res)
 mfig.Figure.tight_layout = orig_tight
 CUR["n"] = 4; B.figure(am["strata"], am["tubular_fp"])
+# Fig. S1 (Online Resource 1, post hoc): redrawn from the saved weights with the unchanged curve code of src/posthoc.py (section 4); no analysis rerun
+import numpy as np, posthoc as PHm
+_lo, _hi = -1000.0, 400.0; _bank = [(_lo + i * 175.0, _lo + (i + 1) * 175.0) for i in range(8)]; _hu = np.linspace(_lo, _hi, 1401)
+_ramps = np.stack([np.clip((_hu - a) / (b - a), 0, 1) for a, b in _bank], 0); _y0 = _ramps.mean(0); _curves = {}
+for _r in sorted(tf):
+    _y = (np.array(tf[_r]["w"])[:, None] * _ramps).sum(0) + tf[_r]["b"]; _curves[_r] = (_y - _y.min()) / (_y.max() - _y.min())
+_ph = json.load(open(f"{H}/results/posthoc.json"))["transfer_functions_normalised"]["per_run"]
+_i8, _i3 = np.argmin(abs(_hu + 800)), np.argmin(abs(_hu + 300))
+for _r, _c in _curves.items(): assert abs(round(float(_c[_i3] - _c[_i8]), 4) - _ph[_r]["band_share_of_normalised_range"]) < 1e-4, _r  # same as posthoc.json
+CUR["n"] = None; PHm.tf_figure(_hu, _y0, _curves, [r for r in sorted(tf) if "_11n_" in r])
 import fig_examples as X
 CUR["n"] = 5; _thr = X.thresholds(); _pick, _C, _ = X.select(_thr); X.draw(_pick, _C, _thr, A.FIG)
 

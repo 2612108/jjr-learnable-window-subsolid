@@ -262,6 +262,10 @@ def tf_figure(hu, y0, curves, yolo):
         if "retina" in r:
             y = curves[r]; ax.plot(hu, y, color=O["purple"], ls=(0, (5, 1, 1, 1, 1, 1)), lw=1.3, marker="P", markevery=140, ms=3.5,
                                    label=f"A1 RetinaNet 3D ({A.r4(y[i3] - y[i8]):.3f})")
+    for r in curves:  # YOLO26n replication (seed 0); added 19/12 (plot only)
+        if "_26n_" in r:
+            y = curves[r]; ax.plot(hu, y, color="0.35", ls=(0, (6, 2)), lw=1.3, marker="*", markevery=(70, 140), ms=5, mfc=O["yellow"], mec="black", mew=0.5,
+                                   label=f"A1 YOLO26n ({A.r4(y[i3] - y[i8]):.3f})")
     ax.set_xlim(-1000, 400); ax.set_ylim(-0.03, 1.03); tk = list(range(-1000, 401, 200)); ax.set_xticks(tk); ax.set_xticklabels([f"{t}".replace("-", "\u2212") for t in tk])
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace("-", "\u2212")))
     ax.set_xlabel("CT number (HU)"); ax.set_ylabel("Normalized adapter output (0–1)"); ax.grid(alpha=0.3, lw=0.5)

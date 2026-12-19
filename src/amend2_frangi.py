@@ -233,7 +233,7 @@ def figure(ST, TUB):
         a1.errorbar(d["est"] * 100, y, xerr=[[(d["est"] - d["ci"][0]) * 100], [(d["ci"][1] - d["est"]) * 100]], fmt=mk, color=col, ms=6,
                     mec="black", mew=0.6, capsize=3, lw=1.2)
     a1.set_yticks(range(len(keys))[::-1]); a1.set_yticklabels([f"{k.split(' (')[0]}  (n={ST[k]['n']})" for k in keys])
-    a1.axvline(0, color="0.4", lw=0.8, ls="--"); a1.set_xlabel("A1 - A0 subsolid sensitivity, percentage points (95% CI)")
+    a1.axvline(0, color="0.4", lw=0.8, ls="--"); a1.set_xlabel("A1 \u2212 A0 subsolid sensitivity, percentage points (95% CI)")
     a1.set_ylim(-0.6, len(keys) - 0.4); a1.grid(axis="x", color="0.82")
     names = list(TUB); hat = ["", "//", "\\\\", "xx", "..", "oo", "--", "++"]
     cols = [A.STYLE.get(n, (O["black"], "o", "-"))[0] for n in names]
@@ -245,7 +245,7 @@ def figure(ST, TUB):
     for i, n in enumerate(names):
         a2.text(i, err[1][i] + sh[i] + 1.5, f"{TUB[n]['n_tubular']}/{TUB[n]['n_fp']}", ha="center", fontsize=8)
     a2.set_xticks(range(len(names))); a2.set_xticklabels([n.replace("_11n", "\nYOLO11n").replace("_retina", "\nRetinaNet 3D") for n in names])
-    a2.set_xlabel("Arm (YOLO11n: seeds 0-2 pooled; RetinaNet 3D: seed 0)")
+    a2.set_xlabel("Arm (YOLO11n: seeds 0\u20132 pooled; RetinaNet 3D: seed 0)")
     a2.set_ylabel("Tubular false positives,\n% (95% CI)"); a2.set_ylim(0, 100)
     a2.grid(axis="y", color="0.82")
     fig.tight_layout(h_pad=1.8, rect=(0.02, 0, 1, 0.975))

@@ -251,8 +251,8 @@ def body(doc, text, eq_count):
     while i < len(lines):
         l = lines[i]
         if not l.strip() or l.strip() == "---": i += 1; continue
-        if l.startswith("## "): heading(doc, l[3:], 1); i += 1; continue
-        if l.startswith("### "): heading(doc, l[4:], 2); i += 1; continue
+        if l.startswith("## "): WC[0] += words(l[3:]); heading(doc, l[3:], 1); i += 1; continue
+        if l.startswith("### "): WC[0] += words(l[4:]); heading(doc, l[4:], 2); i += 1; continue
         if l.startswith("$$"):
             m = re.search(r"\\tag\{(\d+)\}", l); n = int(m.group(1)); assert n == eq_count[0] + 1, (n, eq_count)
             eq_paragraph(doc, EQS[n - 1], str(n), width_cm=TEXTW); eq_count[0] = n; WC[0] += 1; i += 1; continue
@@ -261,7 +261,7 @@ def body(doc, text, eq_count):
         WC[0] += words(plain(l)); para(doc, l, indent=False); i += 1
 
 
-WC = [0]  # words of the main text (headings excluded; an in-line equation counts as one word, a display equation as one)
+WC = [0]  # words of the main text, Introduction to end of Conclusion (headings included; an in-line equation counts as one word, a display equation as one)
 def plain(s): return re.sub(r"\$[^$]+\$", "x", s).replace("**", "")
 def words(s): return len([w for w in s.split() if re.search(r"\w", w)])
 
@@ -276,7 +276,7 @@ def build():
     para(d, f"^*^ **Corresponding author:** {field(TP, 'Corresponding author')}")
     para(d, f"**ORCID:** {field(TP, 'ORCID')}")
     para(d, f"**Manuscript type:** {field(TP, 'Manuscript type')}")
-    wc_p = para(d, "**Word count (text, excluding abstract, references, tables and figure captions):** @WC@")
+    wc_p = para(d, "**Word count (text from Introduction to Conclusion, including headings; excluding abstract, references, tables and figure captions):** @WC@")
     heading(d, "Acknowledgments", 2); para(d, field(TP, "Acknowledgments"))
     # ---- abstract page
     page_break(d); AB = section("Abstract"); heading(d, "Abstract", 1); abs_words = 0

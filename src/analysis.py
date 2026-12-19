@@ -446,6 +446,10 @@ def figures(froc_curves, tf, res):
         if "retina" in r:
             y = (np.array(tf[r]["w"])[:, None] * ramps).sum(0) + tf[r]["b"]
             ax.plot(hu, y, color=OKABE["purple"], ls=(0, (5, 1, 1, 1, 1, 1)), lw=1.4, marker="P", markevery=40, ms=4.5, label="A1 RetinaNet 3D seed 0")
+    for r in sorted(tf):  # YOLO26n replication (seed 0); added 19/12 after the YOLO26n runs (plot only)
+        if "_26n_" in r:
+            y = (np.array(tf[r]["w"])[:, None] * ramps).sum(0) + tf[r]["b"]
+            ax.plot(hu, y, color="0.35", ls=(0, (6, 2)), lw=1.4, marker="*", markevery=(20, 40), ms=6.5, mfc=OKABE["yellow"], mec="black", mew=0.5, label="A1 YOLO26n seed 0")
     ax.set_xlabel("CT number (HU)"); ax.set_ylabel("Adapter output\n(input of the pretrained first layer)")
     ax.set_xlim(-1000, 400); tk = list(range(-1000, 401, 200)); ax.set_xticks(tk); ax.set_xticklabels([f"{t}".replace("-", "\u2212") for t in tk])  # JJR: -1000..400 HU, true minus
     from matplotlib.ticker import FuncFormatter; ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace("-", "\u2212")))

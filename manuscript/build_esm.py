@@ -88,11 +88,11 @@ def esm1():
             for g, c in gs.items():
                 gl = g.replace("subsolid|", "Subsolid, ").replace("solid|", "Solid, ").replace("nonsolid", "Nonsolid").replace("partsolid", "Part-solid")
                 gl = gl.replace("3-<6", "3 to < 6 mm").replace("6-<10", "6 to < 10 mm").replace("10-<20", "10 to < 20 mm").replace(">=20", "≥ 20 mm")
-                rows.append([lab(k), gl, str(c["n"]), pp(c)])
+                rows.append([lab(k), gl, str(c["n"]), pp(c) if c["n"] >= 15 else "n too small"])  # no CI for n < 15
         tbl(d, f"**Table S2{'a' if s == 'nlst501' else 'b'}** Subgroup differences in sensitivity at the operating point, {SETN[s]} (protocol secondary 3)", rows, [4, 4, 1.5, 5],
             ["YOLO11n values average the per-nodule detection over seeds 0–2; RetinaNet 3D and YOLO26n are seed 0. 95% CIs from 10,000 participant-level "
-             "paired bootstrap resamples; in small subgroups, resamples without a nodule of the subgroup were dropped, and a CI of +0.0 to +0.0 means that "
-             "the two arms detected exactly the same nodules. pp, percentage points"])
+             "paired bootstrap resamples; in small subgroups, resamples without a nodule of the subgroup were dropped. "
+             "Subgroups with fewer than 15 nodules are marked \"n too small\" and no estimate is given. pp, percentage points"])
     # ---------------- Table S3 GEE
     G = RES["gee"]; rows = [["Test set and arms", "Term", "OR (95% CI)", "p"]]
     tn = {"Intercept": "Intercept", "subsolid": "Subsolid (vs solid)", "logd": "log diameter (per log mm)"}
@@ -102,10 +102,16 @@ def esm1():
             for t, c in v["terms"].items():
                 tl = tn.get(t, t); m = re.match(r"C\(arm, Treatment\('A0'\)\)\[T\.(A\d)\](:subsolid)?", t)
                 if m: tl = f"Arm {m.group(1)} (vs A0)" + (" × subsolid" if m.group(2) else "")
-                head = f"{SETN[s]}, {ar.replace('_', ' + ')} ({n_(v['n_rows'])} rows, {v['n_clusters']} participants, {v['working_correlation']})" if first else ""
+                head = f"{SETN[s]}, {ar.replace('_', ' + ')} ({n_(v['n_rows'])} rows, {v['n_clusters']} participants, {v['working_correlation']} working correlation)" if first else ""
                 rows.append([head, tl, f"{c['OR']:.3f} ({c['OR_ci'][0]:.3f}–{c['OR_ci'][1]:.3f})", pv(c['p'])]); first = False
     tbl(d, "**Table S3** Size-adjusted logistic generalized estimating equation of detection (protocol secondary 6)", rows, [5.5, 4.5, 3.5, 1.5],
-        [f"Model: {G['model']}. statsmodels {G['statsmodels']}. One row per nodule, arm and seed; participants are clusters. OR, odds ratio"])
+        ["Model: logit P(detected) ~ arm (reference A0) × subsolid + log diameter, logistic generalized estimating equation (statsmodels "
+         f"{G['statsmodels']}). One row per nodule, arm and seed (binary detection at the operating point); participants are clusters. Working correlation "
+         "(shown per fit): exchangeable; independence when the exchangeable fit did not converge to finite values, which was the case only for the NLST501 "
+         "four-arm fit. The NLST501 subsolid OR differs between the two fits ("
+         f"{G['nlst501']['A0_A1']['terms']['subsolid']['OR']:.3f} versus {G['nlst501']['A0_A1_A2_A3']['terms']['subsolid']['OR']:.3f}) because the fits "
+         "differ in the arms included (A0 + A1 versus all four arms) and in the working correlation (exchangeable versus independence), which weights "
+         "participants differently; the log-diameter OR changed as well. OR, odds ratio"])
     # ---------------- Table S4 LIDC test
     S = RES["sensitivity_at_op"]["lidc_test"]; C = RES["contrasts"]["lidc_test"]; CP = RES["cpm"]["lidc_test"]
     n0 = S["A0_11n"]
@@ -265,10 +271,10 @@ LOC = [
     [(f"{MM} – Data (9 series without nodule marks; 2 nodules of unknown type)", "Nine series carried only")],
     [(f"{MM} – Data (public collections; acquisition as described by the providers [22, 23])", "The development data were LIDC-IDRI")],
     [(f"{MM} – Data (≥ 3 of 4 readers on LIDC-IDRI, ≥ 2 readers on NLST501; type from reader texture ratings)", "A reference nodule had marks from at least 3")],
-    [(f"{MM} – Data; Discussion – Limitations", "The two reader thresholds"), ("Limitations", "This study has several limitations")],
+    [(f"{MM} – Data", "The two reader thresholds"), ("Discussion, limitations paragraph", "This study has several limitations")],
     [(f"{MM} – Data (LIDC-IDRI: up to four thoracic radiologists [22]; NLST501 multi-reader marks [23])", "The external test set was LIDC-annot-NLST501")],
     [(f"{MM} – Data (multi-reader marks of the public collections [22, 23])", "On NLST501, nodule type was the median")],
-    [(f"{MM} – Deviations (type linkage check); Results – high reader agreement; Limitations (Krippendorff's alpha)", "Type linkage check")],
+    [(f"{MM} – Deviations (type linkage check); Results – high reader agreement; Discussion, limitations paragraph (Krippendorff's alpha)", "Type linkage check")],
     [(f"{MM} – Data (participant-level split, seed 13)", "Scans were split by participant")],
     [(f"{MM} – Data (participant level; NLST501 external, one series per participant)", "Each of its 501 annotated series")],
     [(f"{MM} – Data (all eligible scans used; no sample-size calculation)", "The external test set was LIDC-annot-NLST501")],
@@ -281,7 +287,7 @@ LOC = [
     [(f"{MM} – Inference, linking and scoring; Endpoints (sensitivity at 1 FP/scan, CPM)", "Inference, linking and scoring")],
     [(f"{MM} – Statistics (participant-level bootstrap; statsmodels 0.15.0)", "CIs came from 10,000")],
     [(f"{MM} – Statistics (post hoc analyses); Results – Post hoc analyses", "Post hoc analyses."), ("Online Resource 1, Table S7", None)],
-    [("Results – Learned transfer functions; Fig. 3", "All three A1 seeds learned"), ("Online Resource 1, Fig. S1", None)],
+    [("Results – Learned transfer functions; Fig. 3", "All A1 runs learned similar"), ("Online Resource 1, Fig. S1", None)],
     [("Results – LIDC test set and replications", "On the LIDC test set"), ("Online Resource 1, Table S4", None)],
     [(f"{MM} – Data (external NLST501); Discussion (shift from LIDC-IDRI to NLST501)", "Our data show the known subsolid gap")],
     [("Not applicable (retrospective secondary analysis of public data; protocol committed to Git before training)", None)],
@@ -290,8 +296,8 @@ LOC = [
     [("Results – Primary endpoint and H2; Secondary analyses; Tables 2–3", "Primary endpoint and H2"), ("Online Resource 1, Tables S2, S4", None)],
     [("Results; Tables 2–3; Fig. 2 (FROC curves)", "Secondary analyses on NLST501")],
     [("Results – Vessel and pleural context; Fig. 5 (missed nodules); Discussion", "Vessel and pleural context")],
-    [("Discussion – Limitations", "This study has several limitations")],
-    [("Discussion, paragraphs 1 and 8; Conclusion", "In this prespecified study, a learnable"), ("Conclusion", "Other strategies may be needed")],
+    [("Discussion, limitations paragraph", "This study has several limitations")],
+    [("Discussion, paragraphs 1 and 7; Conclusion", "In this prespecified study, a learnable"), ("Conclusion", "Other strategies may be needed")],
     [(f"{MM} – Ethics, study design and reporting (protocol and amendments, Git commits)", "The protocol (version 1) and both amendments"), ("Declarations – Code availability", "Code availability")],
     [("Declarations – Data availability; Code availability", "Data availability")],
     [("Declarations – Funding (none); Competing interests", "Funding")],
