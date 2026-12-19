@@ -7,7 +7,7 @@
 > - Single-blind review: no anonymization.
 > - Headings: Introduction, Materials and methods, Results, Discussion; the Conclusion is a subheading at the end of the Discussion (3 heading levels at most).
 >
-> **Open placeholders:** `[[WORDCOUNT]]` (filled automatically in the .docx) and `[[REPO URL]]` (the repository is made public on submission day). YOLO26n (protocol secondary 5) and the inference timing were filled on 19/12 from `results/analysis.json` (rerun 2026-12-19) and `results/timing.json`. CRediT roles were filled on 19/12. Do not submit while any placeholder remains.
+> **Open placeholders:** `[[WORDCOUNT]]` (filled automatically in the .docx) and `https://github.com/2612108/jjr-learnable-window-subsolid` (the repository is made public on submission day). YOLO26n (protocol secondary 5) and the inference timing were filled on 19/12 from `results/analysis.json` (rerun 2026-12-19) and `results/timing.json`. CRediT roles were filled on 19/12. Do not submit while any placeholder remains.
 >
 > **Number source:** every result is copied from `results/analysis_summary.md` / `analysis.json` (primary analysis, generated 2026-12-18 15:47) and `results/amend2_summary.md` / `amend2.json` (Amendment 2, generated 2026-12-18 19:56). On 19/12, `src/analysis.py` was rerun after the YOLO26n runs finished; every number already in `analysis.json` was unchanged, and the YOLO26n rows were added. Inference times are from `results/timing.json` (`src/timing.py`, 19/12). Post hoc numbers (revision of 19/12 after the mock review) are copied from `results/posthoc_summary.md` / `posthoc.json` (generated 2026-12-18 23:36) and are labeled post hoc in the text. Numbers taken from other sources are listed under "Notes for the authors" at the end of this file.
 
@@ -246,7 +246,7 @@ In this prespecified study, a learnable intensity transfer function gave no evid
 
 **Data availability:** LIDC-IDRI is available from The Cancer Imaging Archive (doi: 10.7937/K9/TCIA.2015.LO9QL9SX). LIDC-annot-NLST501 is available from The Cancer Imaging Archive under a CC BY 4.0 license (doi: 10.7937/Y2DX-E334). Per-nodule result files are included in the code repository.
 
-**Code availability:** The protocol, amendments, code and result files, with the full commit history, will be made public in a GitHub repository at submission. [[REPO URL]]
+**Code availability:** The protocol, amendments, code and result files, with the full commit history, will be made public in a GitHub repository at submission. https://github.com/2612108/jjr-learnable-window-subsolid
 
 **Authors' contributions:** Quang-Tuyen Lai: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing – original draft. Thanh-Nghia Nguyen: Conceptualization, Supervision, Validation, Writing – review & editing.
 
@@ -343,7 +343,7 @@ In this prespecified study, a learnable intensity transfer function gave no evid
 - **Figures (done 18/12):** Figs 1-5 redrawn at 174 mm with Arial-compatible Liberation Sans 8-10 pt, panel letters a, b, ..., no in-figure titles; files out/Fig1-5 (.tif RGB 600 dpi, vector .pdf; .eps for Figs 2-5). Fig. 5 (example detections) added.
 - **Online Resource 2:** built 19/12 as out/ESM_2.pdf by `manuscript/build_esm.py` (44 CLAIM 2024 items; item topics checked against the published article via PMC11304031, wording abbreviated; page numbers read from out/Manuscript_JJR.pdf).
 - **Revision 19/12 (mock review, text only, no new training):**
-  - Proposed repository: `https://github.com/2612108/jjr-learnable-window-subsolid` (private until submission; then replace `[[REPO URL]]`).
+  - Proposed repository: `https://github.com/2612108/jjr-learnable-window-subsolid` (private until submission; then replace `https://github.com/2612108/jjr-learnable-window-subsolid`).
   - 492 of 501 series: in `~/nlst/ann_raw.csv`, 501 series carry LIDC-annot-NLST501 SEG objects, but 9 have only whole-lung segments (no `finding_id` objects), so `~/nlst/fetch_ct.py` wrote no lesion rows and `~/paper13/src/prep_nlst501.py` never saw them (series_missing = 0). These 9 nodule-free scans were therefore also absent from false-positive counting. Please confirm this wording.
   - Optimizer: `optimizer=auto` in every args.yaml; the logs of all 12 YOLO11n runs print `MuSGD(lr=0.01, momentum=0.9)`. After the resume of A0 s0 and A1 s0 the log prints `MuSGD(lr=0.01, momentum=0.937)` (explicit optimizer on resume; the saved optimizer state is reloaded). Not mentioned in the text.
   - Ref 28 now cites the ultralytics 8.4.231 software release on Zenodo (doi 10.5281/zenodo.24988863, checked via the Zenodo API 18/12: title "Ultralytics YOLO", version v8.4.231, 2026-12-09, Jocher G, Qiu J, Chaurasia A). YOLO11 has no peer-reviewed paper.
