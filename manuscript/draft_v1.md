@@ -69,7 +69,7 @@ We therefore asked a narrow question about fixed versus learnable contrast alloc
 
 This retrospective study used only public, de-identified CT data from The Cancer Imaging Archive. The original collections were approved by the institutional review boards of the contributing institutions [1, 22, 23]. Under the data-use terms, no additional ethics review was required for this secondary analysis of public de-identified data. The study followed the Declaration of Helsinki.
 
-This was a prespecified comparison of input encodings for one detector (Fig. 1). The protocol (version 1) and both amendments were committed to a Git repository on 13 December 2026 (commits 414d2f9, 1d0ff01 and 154c66a). This was before any model of this study was trained. Later notes recorded operational events only and changed no endpoint. The repository, with its full commit history, will be made public at submission. Implementation details and supplementary tables are given in Online Resource 1. We followed CLAIM 2024 [24] (checklist in Online Resource 2) and the relevant items of TRIPOD+AI [25].
+This was a prespecified comparison of input encodings for one detector (Fig. 1). The protocol (version 1) and both amendments were committed to a Git repository on 13 December 2026 (commits 3f852fc, a3c3ea7 and c2ab057). This was before any model of this study was trained. Later notes recorded operational events only and changed no endpoint. The repository, with its full commit history, will be made public at submission. Implementation details and supplementary tables are given in Online Resource 1. We followed CLAIM 2024 [24] (checklist in Online Resource 2) and the relevant items of TRIPOD+AI [25].
 
 All models were trained on one NVIDIA GeForce RTX 3060 graphics processing unit (GPU) with 12 GB memory (NVIDIA, Santa Clara, CA, USA). The software was Python 3.12.3 with PyTorch 2.15.0 (Linux Foundation, San Francisco, CA, USA) and ultralytics 8.4.231 (Ultralytics Inc., Frederick, MD, USA) for YOLO. RetinaNet used PyTorch 2.11.0 with MONAI 1.6.0 (Project MONAI, open-source). Frangi filtering used scikit-image 0.23.2.
 
@@ -152,7 +152,7 @@ The CIs treat the trained models as fixed, so they do not include variance betwe
 
 ### Deviations and operational notes
 
-**Nodule-type rule.** The NLST501 type file was generated and committed before training (commit 414d2f9). Its recovered generating script reproduces the locked file byte for byte. The code assigns a median of exactly 1.5 to part-solid, whereas the protocol text calls it nonsolid. This affected 58 reference nodules. It moves nodules only between nonsolid and part-solid, so the subsolid set and the primary endpoint are unchanged.
+**Nodule-type rule.** The NLST501 type file was generated and committed before training (commit 3f852fc). Its recovered generating script reproduces the locked file byte for byte. The code assigns a median of exactly 1.5 to part-solid, whereas the protocol text calls it nonsolid. This affected 58 reference nodules. It moves nodules only between nonsolid and part-solid, so the subsolid set and the primary endpoint are unchanged.
 
 **Type linkage check.** For the high-agreement analysis, we rebuilt the per-reader ratings with a stricter linkage (series, exact voxel volume and one rating per reader). The rebuilt median matched the locked median for 1,424 of 1,612 reference nodules. For 82 nodules, it moved the nodule across the subsolid/solid boundary, and the 2 nodules of unknown type received a type. We kept the locked type for every prespecified endpoint.
 
@@ -348,7 +348,7 @@ In this prespecified study, a learnable intensity transfer function gave no evid
   - Optimizer: `optimizer=auto` in every args.yaml; the logs of all 12 YOLO11n runs print `MuSGD(lr=0.01, momentum=0.9)`. After the resume of A0 s0 and A1 s0 the log prints `MuSGD(lr=0.01, momentum=0.937)` (explicit optimizer on resume; the saved optimizer state is reloaded). Not mentioned in the text.
   - Ref 28 now cites the ultralytics 8.4.231 software release on Zenodo (doi 10.5281/zenodo.24988863, checked via the Zenodo API 18/12: title "Ultralytics YOLO", version v8.4.231, 2026-12-09, Jocher G, Qiu J, Chaurasia A). YOLO11 has no peer-reviewed paper.
   - Linkage check: analysis.json reports 82 nodules crossing the subsolid/solid boundary; posthoc.json reports 84, which adds the 2 locked "unknown" nodules that receive a type in the rebuild.
-  - Commit times (UTC) from `git log`: 414d2f9 07:44:33, 1d0ff01 07:48:35, 154c66a 08:13:00; training code 3b2c1d1 08:30:39; first training attempt after 10:00 UTC (log file times).
+  - Commit times (UTC) from `git log`: 3f852fc 07:44:33, a3c3ea7 07:48:35, c2ab057 08:13:00; training code f17b010 08:30:39; first training attempt after 10:00 UTC (log file times).
 
 - **Revision 19/12, second mock review (text and figures only; user decision: no new training or GPU runs):**
   - Title "did not improve" → "showed no evidence of improved"; the "excludes a gain larger than 0.9 pp" claim is now qualified (CI omits seed variance); −3 pp margin: Protocol_v1.md gives no rationale, so the text says it was set a priori without formal derivation.
