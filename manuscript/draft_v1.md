@@ -69,7 +69,7 @@ We therefore asked a narrow question about fixed versus learnable contrast alloc
 
 This retrospective study used only public, de-identified CT data from The Cancer Imaging Archive. The original collections were approved by the institutional review boards of the contributing institutions [1, 22, 23]. Under the data-use terms, this secondary analysis of public de-identified data required no additional ethics review or informed consent. The study followed the Declaration of Helsinki.
 
-This was a prespecified comparison of input encodings for one detector (Fig. 1). The protocol (version 1) and both amendments were committed to a Git repository on 13 December 2026 (commits 3f852fc, a3c3ea7 and c2ab057). This was before any model of this study was trained. Later notes recorded operational events only and changed no endpoint. The repository, with its full commit history, will be made public at submission. Implementation details and supplementary tables are given in Online Resource 1. We followed CLAIM 2024 [24] (checklist in Online Resource 2) and the relevant items of TRIPOD+AI [25].
+This was a prespecified comparison of input encodings for one detector (Fig. 1). The protocol (version 1) and both amendments were committed to a Git repository on 13 December 2026 (commits 3f852fc, a3c3ea7 and c2ab057). This was before any model of this study was trained. Later notes recorded operational events only and changed no endpoint. The repository is public (see Code availability). Implementation details and supplementary tables are given in Online Resource 1. We followed CLAIM 2024 [24] (checklist in Online Resource 2) and the relevant items of TRIPOD+AI [25].
 
 All models were trained on one NVIDIA GeForce RTX 3060 graphics processing unit with 12 GB memory (NVIDIA, Santa Clara, CA, USA). The software was Python 3.12.3 (Python Software Foundation, Wilmington, DE, USA) with PyTorch 2.15.0 (Linux Foundation, San Francisco, CA, USA) and ultralytics 8.4.231 (Ultralytics Inc., Frederick, MD, USA) for YOLO. RetinaNet used PyTorch 2.11.0 with MONAI 1.6.0 (MONAI Consortium).
 
@@ -246,7 +246,7 @@ In this prespecified study, a learnable intensity transfer function gave no evid
 
 **Data availability:** LIDC-IDRI (doi: 10.7937/K9/TCIA.2015.LO9QL9SX) and LIDC-annot-NLST501 (doi: 10.7937/Y2DX-E334; CC BY 4.0 license) are available from The Cancer Imaging Archive. Per-nodule result files are in the code repository.
 
-**Code availability:** The protocol, amendments, code and result files, with the full commit history, are in a GitHub repository that is made public at submission (https://github.com/2612108/jjr-learnable-window-subsolid).
+**Code availability:** The protocol, amendments, code and result files, with the full commit history, are publicly available in a GitHub repository (https://github.com/2612108/jjr-learnable-window-subsolid).
 
 **Authors' contributions:** Quang-Tuyen Lai: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing – original draft. Thanh-Nghia Nguyen: Conceptualization, Supervision, Validation, Writing – review & editing.
 
