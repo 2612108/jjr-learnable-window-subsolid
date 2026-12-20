@@ -50,6 +50,11 @@ def page_field_footer(section):
 
 
 # ------------------------------------------------------------------------------------------------------------------ inline markup
+def tq(t):  # typographic quotes and apostrophes
+    t = re.sub(r'"([^"]*)"', "\u201c\\1\u201d", t).replace("'", "\u2019")
+    t = re.sub(r"\bn = (?=\d)", "n\u00a0=\u00a0", t); return re.sub(r"([<>≥≤]) (?=\d)", "\\1\u00a0", t)  # no line break inside "n = 456" or "< 6"
+
+
 TOK = re.compile(r"(\$[^$]+\$|\[\[.*?\]\]|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\^[^^\s]+\^)")
 def runs(p, text, size=None, bold=False, italic=False):
     for part in TOK.split(text):
@@ -63,15 +68,20 @@ def runs(p, text, size=None, bold=False, italic=False):
         elif part.startswith("*"): part = part[1:-1]; i = True
         if "[[" in part and not hl:  # placeholder inside bold text
             for q in re.split(r"(\[\[.*?\]\])", part):
-                if q: r = p.add_run(q); r.bold = b; r.italic = i; r.font.highlight_color = WD_COLOR_INDEX.YELLOW if q.startswith("[[") else None
+                if q: r = p.add_run(tq(q)); r.bold = b; r.italic = i; r.font.highlight_color = WD_COLOR_INDEX.YELLOW if q.startswith("[[") else None
             continue
-        r = p.add_run(part); r.bold = b; r.italic = i; r.font.superscript = sp or None
+        r = p.add_run(tq(part)); r.bold = b; r.italic = i; r.font.superscript = sp or None
         if hl: r.font.highlight_color = WD_COLOR_INDEX.YELLOW
         if size: r.font.size = Pt(size)
 
 
+PB = [False]  # a pending page break is applied to the next paragraph (page_break_before), so no empty paragraph is left behind
+def _pb(p):
+    if PB[0]: p.paragraph_format.page_break_before = True; PB[0] = False
+
+
 def para(doc, text, bold=False, size=None, align=None, keep=False, indent=False, spacing=None, after=None):
-    p = doc.add_paragraph(); runs(p, text, size, bold)
+    p = doc.add_paragraph(); _pb(p); runs(p, text, size, bold)
     if align is not None: p.alignment = align
     if keep: p.paragraph_format.keep_with_next = True
     if indent: p.paragraph_format.first_line_indent = Cm(0.75)
@@ -81,11 +91,11 @@ def para(doc, text, bold=False, size=None, align=None, keep=False, indent=False,
 
 
 def heading(doc, text, level):  # level 1 bold 12 pt, level 2 bold 10 pt, level 3 bold italic run-in (handled in text)
-    p = doc.add_paragraph(); r = p.add_run(text); r.bold = True; r.font.size = Pt(12 if level == 1 else SIZE)
+    p = doc.add_paragraph(); _pb(p); r = p.add_run(tq(text)); r.bold = True; r.font.size = Pt(12 if level == 1 else SIZE)
     p.paragraph_format.space_before = Pt(6); p.paragraph_format.keep_with_next = True; return p
 
 
-def page_break(doc): doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+def page_break(doc): PB[0] = True
 
 
 # ------------------------------------------------------------------------------------------------------------------ tables
@@ -150,9 +160,9 @@ def tables():
             ["Reference nodules by mean diameter, mm"] + [""] * 4]
     for lab, i in (("  3 to < 6", 0), ("  6 to < 10", 1), ("  10 to < 20", 2), ("  ≥ 20", 3)): rows.append([lab] + [n_(c["sz"][i]) for c in cols])
     for c in cols: assert c["solid"] + c["ps"] + c["ns"] + c["unk"] == c["n"] == sum(c["sz"]), c
-    T.append(("**Table 1** Data sets and reference nodules", rows, [4.2, 2.3, 2.3, 2.3, 2.9],
+    T.append(("**Table 1** Datasets and reference nodules", rows, [4.2, 2.3, 2.3, 2.3, 2.9],
               ["Nodule type on LIDC-IDRI: median reader texture score (1–2 nonsolid, 3–4 part-solid, 5 solid). On NLST501: median of the "
-               "three-level reader texture rating, with a median of 2.5 counted as solid (locked before training).",
+               "three-level reader texture rating, with a median of 2.5 counted as solid (locked before training)",
                "LIDC-IDRI, Lung Image Database Consortium and Image Database Resource Initiative; NLST501, LIDC-annot-NLST501"], ()))
     # Table 2. Sensitivity at the operating point on NLST501
     S = RES["sensitivity_at_op"]["nlst501"]
@@ -160,7 +170,7 @@ def tables():
              f"Nonsolid (n = {S['A0_11n']['nonsolid']['n']})", f"Part-solid (n = {S['A0_11n']['partsolid']['n']})", f"All (n = {n_(S['A0_11n']['all']['n'])})"]]
     rows.append(["*YOLO11n (seeds 0–2 averaged)*", "", "", "", "", ""])
     for k in ("A0_11n", "A1_11n", "A2_11n", "A3_11n"): rows.append([ARMNAME[k]] + [pct(S[k][g]) for g in ("subsolid", "solid", "nonsolid", "partsolid", "all")])
-    rows.append(["*RetinaNet 3D (seed 0)*", "", "", "", "", ""])
+    rows.append(["*3D RetinaNet (seed 0)*", "", "", "", "", ""])
     for k in ("A0_retina", "A1_retina"): rows.append([ARMNAME[k]] + [pct(S[k][g]) for g in ("subsolid", "solid", "nonsolid", "partsolid", "all")])
     rows.append(["*YOLO26n (seed 0)*", "", "", "", "", ""])
     for k in ("A0_26n", "A1_26n"): rows.append([ARMNAME[k]] + [pct(S[k][g]) for g in ("subsolid", "solid", "nonsolid", "partsolid", "all")])
@@ -180,7 +190,7 @@ def tables():
         if k == "A1-A0_11n": r[1:3] = [f"**{x}**" for x in r[1:3]]  # primary endpoint and H2 in bold
         rows.append(r)
     rows.append([f"A1 − A0, high reader agreement^b^", pp(HA["primary"]), pp(HA["H2"]), "–", "–"])
-    rows.append(["*RetinaNet 3D (seed 0)*", "", "", "", ""])
+    rows.append(["*3D RetinaNet (seed 0)*", "", "", "", ""])
     rows.append([lab["A1-A0_retina"], pp(C["A1-A0_retina"]["subsolid"]), pp(C["A1-A0_retina"]["solid"]), pp(C["A1-A0_retina"]["all"]), cpmd(CP["A1-A0_retina"])])
     rows.append(["*YOLO26n (seed 0)*", "", "", "", ""])
     rows.append(["A1 − A0", pp(C["A1-A0_26n"]["subsolid"]), pp(C["A1-A0_26n"]["solid"]), pp(C["A1-A0_26n"]["all"]), cpmd(CP["A1-A0_26n"])])
@@ -191,6 +201,7 @@ def tables():
                "^a^ Primary endpoint (subsolid column; H1 required a lower bound above 0) and key secondary endpoint H2 (solid column; "
                "non-inferiority margin −3 percentage points)",
                f"^b^ Nodules on whose type (subsolid or solid) at least 75% of readers agreed (subsolid n = {HA['primary']['n']}, solid n = {HA['H2']['n']})",
+               "Signs of values that round to zero show the direction of the unrounded value. –, not calculated",
                "CI, confidence interval; CPM, competition performance metric (mean sensitivity at 1/8 to 8 false positives per scan)"], ()))
     # Table 4. Model size, computation and training time
     De = RES["descriptive"]; TM = json.load(open(f"{P}/results/timing.json"))
@@ -202,7 +213,7 @@ def tables():
         ep = [r["epochs_run"] for r in rs]; sp = [r["s_per_epoch_median"] for r in rs]
         rows.append([ARMNAME[f"{a}_11n"], n_(rs[0]["params_total"]), n_(rs[0]["params_adapter_trainable"]), f"{rs[0]['gflops']:,.2f}",
                      f"{min(ep)}–{max(ep)} epochs", f"{min(sp):.0f}–{max(sp):.0f} s per epoch", inf(De[f"{a}_11n_s0"])])
-    rows.append(["*RetinaNet 3D*", "", "", "", "", "", ""])
+    rows.append(["*3D RetinaNet*", "", "", "", "", "", ""])
     for a in ("A0", "A1"):
         r = De[f"{a}_retina_s0"]
         rows.append([ARMNAME[f"{a}_retina"], n_(r["params_total"]), n_(r["params_adapter_trainable"]), f"{r['gflops']:,.2f}", f"{n_(r['iterations'])} iterations",
@@ -213,14 +224,14 @@ def tables():
         rows.append([ARMNAME[f"{a}_26n"], n_(r["params_total"]), n_(r["params_adapter_trainable"]), f"{r['gflops']:,.2f}", f"{r['epochs_run']} epochs",
                      f"{r['s_per_epoch_median']:.0f} s per epoch", inf(r)])
     T.append(("**Table 4** Model size, computation, training and inference time", rows, [3.3, 1.8, 1.8, 1.7, 2.1, 2.8, 2.4],
-              ["^a^ YOLO11n: one forward pass on a 512 × 512 slice stack; RetinaNet 3D: one forward pass on a 128 × 128 × 64 voxel patch",
-               "^b^ YOLO11n: range over seeds 0–2 (early stopping); YOLO26n: seed 0 (early stopping); RetinaNet 3D: fixed schedule",
-               "^c^ Median time per epoch, range over seeds (YOLO11n) or seed 0 (YOLO26n), or time per 1,000 iterations (RetinaNet 3D), on one GeForce RTX 3060 "
-               "shared with other jobs; indicative only. YOLO11n A0 and A1 seed 0 were resumed after a guard stop (see Deviations)",
+              ["^a^ YOLO11n: one forward pass on a 512 × 512 slice stack; 3D RetinaNet: one forward pass on a 128 × 128 × 64 voxel patch",
+               "^b^ YOLO11n: range over seeds 0–2 (early stopping); YOLO26n: seed 0 (early stopping); 3D RetinaNet: fixed schedule",
+               "^c^ Median time per epoch, range over seeds (YOLO11n) or seed 0 (YOLO26n), or time per 1,000 iterations (3D RetinaNet), on one GeForce RTX 3060 "
+               "shared with other jobs; indicative only. YOLO11n A0 and A1 seed 0 were resumed after a memory-guard stop (see Deviations and operational notes)",
                f"^d^ Seed 0 runs; median (interquartile range) over the same 20 NLST501 scans after 2 warm-up scans, one job at a time on the same GPU "
                f"({TM['env_yolo']['gpu'].replace('NVIDIA ', '')}, driver {TM['env_yolo']['driver']}, CUDA {TM['env_yolo']['cuda_driver_api']}); from the "
                "loaded HU volume to the final 3D candidates, file loading excluded",
-               "GFLOPs, giga floating-point operations"], ()))
+               "GFLOPs, giga floating-point operations; GPU, graphics processing unit; HU, Hounsfield units"], ()))
     return T
 
 
@@ -285,6 +296,8 @@ def build():
     para(d, f"**Keywords:** {field(AB, 'Keywords')}")
     # ---- main text (section 2, page numbers start at 1)
     s2 = d.add_section(WD_SECTION.NEW_PAGE); page_field_footer(s2)
+    ln1 = OxmlElement("w:lnNumType"); ln1.set(qn("w:countBy"), "1"); ln1.set(qn("w:restart"), "continuous"); ln1.set(qn("w:distance"), "283")
+    d.sections[0]._sectPr.find(qn("w:pgMar")).addnext(ln1)
     n0 = len(d.paragraphs); eqc = [0]
     for name in ("Introduction", "Materials and methods", "Results", "Discussion"): body(d, f"## {name}\n" + section(name), eqc)
     assert eqc[0] == 6, eqc

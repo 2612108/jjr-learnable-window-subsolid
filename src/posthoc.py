@@ -251,26 +251,25 @@ def tf_figure(hu, y0, curves, yolo):
     from matplotlib.ticker import FuncFormatter
     import figstyle as FS; FS.apply(8)  # JJR: Arial/Liberation Sans 8 pt (same style as Figs 1-5)
     O = A.OKABE
-    fig, ax = plt.subplots(figsize=(84 / 25.4, 100 / 25.4))
-    ax.axvspan(*GG_BAND, color=O["sky"], alpha=0.25, hatch="//", ec=O["blue"], lw=0, label="Ground glass band")
+    fig, ax = plt.subplots(figsize=(150 / 25.4, 105 / 25.4))  # plot size only: 150 mm, the width used in Online Resource 1
+    ax.axvspan(*GG_BAND, color=O["sky"], alpha=0.25, hatch="//", ec=O["blue"], lw=0, label="Ground-glass band")
     ax.plot(hu, y0, color=O["black"], lw=1.6, ls="-", label="A0 lung window (0.357)")
     sty = [(O["verm"], "--", "o"), (O["blue"], "-.", "s"), (O["green"], ":", "^")]
     i8, i3 = np.argmin(abs(hu - GG_BAND[0])), np.argmin(abs(hu - GG_BAND[1]))
     for (col, ls, mk), r in zip(sty, yolo):
-        y = curves[r]; ax.plot(hu, y, color=col, ls=ls, lw=1.4, marker=mk, markevery=140, ms=3.5, label=f"A1 YOLO11n s{r[-1]} ({A.r4(y[i3] - y[i8]):.3f})")
+        y = curves[r]; ax.plot(hu, y, color=col, ls=ls, lw=1.4, marker=mk, markevery=140, ms=3.5, label=f"A1 YOLO11n seed {r[-1]} ({A.r4(y[i3] - y[i8]):.3f})")
     for r in curves:
         if "retina" in r:
             y = curves[r]; ax.plot(hu, y, color=O["purple"], ls=(0, (5, 1, 1, 1, 1, 1)), lw=1.3, marker="P", markevery=140, ms=3.5,
-                                   label=f"A1 RetinaNet 3D ({A.r4(y[i3] - y[i8]):.3f})")
+                                   label=f"A1 3D RetinaNet seed 0 ({A.r4(y[i3] - y[i8]):.3f})")
     for r in curves:  # YOLO26n replication (seed 0); added 19/12 (plot only)
         if "_26n_" in r:
             y = curves[r]; ax.plot(hu, y, color="0.35", ls=(0, (6, 2)), lw=1.3, marker="*", markevery=(70, 140), ms=5, mfc=O["yellow"], mec="black", mew=0.5,
-                                   label=f"A1 YOLO26n ({A.r4(y[i3] - y[i8]):.3f})")
+                                   label=f"A1 YOLO26n seed 0 ({A.r4(y[i3] - y[i8]):.3f})")
     ax.set_xlim(-1000, 400); ax.set_ylim(-0.03, 1.03); tk = list(range(-1000, 401, 200)); ax.set_xticks(tk); ax.set_xticklabels([f"{t}".replace("-", "\u2212") for t in tk])
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace("-", "\u2212")))
     ax.set_xlabel("CT number (HU)"); ax.set_ylabel("Normalized adapter output (0–1)"); ax.grid(alpha=0.3, lw=0.5)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.17), ncol=2, frameon=False, fontsize=8, handlelength=2.4, columnspacing=0.8, labelspacing=0.3,
-              title="Share of output range in the ground-glass band in brackets", title_fontsize=8)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, frameon=False, fontsize=8, handlelength=2.4, columnspacing=0.8, labelspacing=0.3)  # values in parentheses are explained in the caption (no in-figure title)
     fig.tight_layout(pad=0.3)
     for ext in ("png", "pdf"): fig.savefig(f"{FIG}/posthoc_tf_normalised.{ext}", dpi=600)
     plt.close(fig)

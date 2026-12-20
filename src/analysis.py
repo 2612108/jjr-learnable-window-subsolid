@@ -405,7 +405,7 @@ OKABE = dict(black="#000000", orange="#E69F00", sky="#56B4E9", green="#009E73", 
 STYLE = {"A0_11n": (OKABE["black"], "o", "-"), "A1_11n": (OKABE["verm"], "s", "-"), "A2_11n": (OKABE["blue"], "^", "-"),
          "A3_11n": (OKABE["green"], "D", "-"), "A0_retina": (OKABE["orange"], "v", "--"), "A1_retina": (OKABE["purple"], "P", "--"),
          "A0_26n": (OKABE["sky"], "X", ":"), "A1_26n": (OKABE["yellow"], "*", ":")}
-NAME = {"11n": "YOLO11n", "retina": "RetinaNet 3D", "26n": "YOLO26n"}
+NAME = {"11n": "YOLO11n", "retina": "3D RetinaNet", "26n": "YOLO26n"}
 
 
 def _tint(c, a=0.25):  # opaque blend with white (identical in PDF, EPS and TIFF; EPS has no transparency)
@@ -421,7 +421,8 @@ def figures(froc_curves, tf, res):
         for k, pts in froc_curves.get(s, {}).items():
             col, mk, ls = STYLE[k]; a, d = k.split("_")
             lab = f"{a} {NAME[d]}" + (" (3 seeds)" if d == "11n" else " (seed 0)") + f", CPM {res['cpm'][s]['per_arm'][k]['cpm']:.3f}"
-            ax.plot(FPS, pts, ls=ls, marker=mk, color=col, lw=1.2, ms=4.5, mec="black" if col == OKABE["yellow"] else col, label=lab)
+            yl = col == OKABE["yellow"]  # plot style only: a yellow line is too faint in print, so dark gray line + yellow star (as in Fig. 3)
+            ax.plot(FPS, pts, ls=ls, marker=mk, color="0.35" if yl else col, mfc=col, lw=1.2, ms=6.5 if yl else 4.5, mec="black" if yl else col, mew=0.5 if yl else None, label=lab)
         ax.set_xscale("log", base=2); ax.set_xticks(FPS); ax.set_xticklabels(["1/8", "1/4", "1/2", "1", "2", "4", "8"]); ax.minorticks_off()
         ax.axvline(1, color="0.45", lw=0.8, ls="-."); ax.grid(color="0.82"); FS.panel_label(ax, title)
         ax.set_ylabel("Sensitivity\n(all reference nodules)")
@@ -445,7 +446,7 @@ def figures(froc_curves, tf, res):
     for r in sorted(tf):
         if "retina" in r:
             y = (np.array(tf[r]["w"])[:, None] * ramps).sum(0) + tf[r]["b"]
-            ax.plot(hu, y, color=OKABE["purple"], ls=(0, (5, 1, 1, 1, 1, 1)), lw=1.4, marker="P", markevery=40, ms=4.5, label="A1 RetinaNet 3D seed 0")
+            ax.plot(hu, y, color=OKABE["purple"], ls=(0, (5, 1, 1, 1, 1, 1)), lw=1.4, marker="P", markevery=40, ms=4.5, label="A1 3D RetinaNet seed 0")
     for r in sorted(tf):  # YOLO26n replication (seed 0); added 19/12 after the YOLO26n runs (plot only)
         if "_26n_" in r:
             y = (np.array(tf[r]["w"])[:, None] * ramps).sum(0) + tf[r]["b"]

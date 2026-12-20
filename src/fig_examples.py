@@ -73,13 +73,18 @@ def draw(pick, C, thr, out):
                 else: ax.add_patch(RegularPolygon((x, y), 4, radius=s * 1.45, orientation=0, fill=False, ec=COLR["A1"], lw=1.1))
         ax.plot([HALF - 4 - 10, HALF - 4], [HALF - 4, HALF - 4], color="white", lw=1.6, solid_capstyle="butt")
         ax.text(HALF - 9, HALF - 5.5, "10 mm", color="white", ha="center", va="bottom", fontsize=8)
-        ax.text(-HALF + 2, -HALF + 2, "abcdefgh"[i], color="white", fontsize=10, fontweight="bold", ha="left", va="top")
+        ax.text(-HALF + 2.2, -HALF + 2.2, "abcdefgh"[i], color="white", fontsize=10, fontweight="bold", ha="left", va="top",
+                bbox=dict(fc="black", ec="none", pad=1.6))  # dark patch: the letter stays readable on bright tissue
         ax.set_xlim(-HALF, HALF); ax.set_ylim(HALF, -HALF); ax.set_xticks([]); ax.set_yticks([])
     for ax in list(axs.flat)[n:]: ax.axis("off")
-    hs = [plt.Line2D([], [], color=COLR["ref"], marker="o", ms=9, mfc="none", mec=COLR["ref"], linestyle="none"),
+    from matplotlib.legend_handler import HandlerPatch
+    class _HC(HandlerPatch):  # legend key drawn as the same dashed circle as in the panels
+        def create_artists(self, legend, orig, xd, yd, w, h, fs, trans):
+            c = Circle((xd + w / 2, yd + h / 2), radius=h * 0.75); self.update_prop(c, orig, legend); c.set_transform(trans); return [c]
+    hs = [Circle((0, 0), 1, fill=False, ec=COLR["ref"], lw=1.2, ls=(0, (3, 2))),
           plt.Line2D([], [], color=COLR["A0"], marker="s", ms=8, mfc="none", mew=1.1, linestyle="none"),
           plt.Line2D([], [], color=COLR["A1"], marker="D", ms=8, mfc="none", mew=1.1, linestyle="none")]
-    fig.legend(hs, ["Reference nodule (circle)", "A0 candidate above threshold (square)", "A1 candidate above threshold (diamond)"],
+    fig.legend(hs, ["Reference nodule (dashed circle)", "A0 candidate above threshold (square)", "A1 candidate above threshold (diamond)"], handler_map={Circle: _HC()},
                loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0), handletextpad=0.4, columnspacing=1.6)
     fig.tight_layout(rect=(0, 0.045, 1, 1), w_pad=0.6, h_pad=0.8)
     os.makedirs(out, exist_ok=True)

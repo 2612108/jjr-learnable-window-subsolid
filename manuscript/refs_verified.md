@@ -51,7 +51,7 @@ Reporting guidelines cited: CLAIM 2024 [24], TRIPOD+AI [25].
 | 39 | 10.1038/s41746-022-00592-y | Crossref | Machine learning for medical imaging: methodological failures and recommendations for the future | npj Digital Medicine | 2022 | yes |
 
 Notes:
-- Ref 2 (Ashizawa) and ref 9 (Fukumoto): online-first in JJR; Crossref holds no volume/pages, so the JJR DOI-only format is used.
+- Ref 2 (Ashizawa) and ref 9 (Fukumoto): PubMed (checked 20/12/2026) gives Jpn J Radiol 2025;43(3):333–346 and 2025;43(4):634–640, so both use the normal volume/page form. The reference list prints a DOI only for entries without volume/pages (refs 23, 26, 28), as in the JJR guide example; all DOIs stay in this file.
 - Ref 1: Crossref lists the group author 'The National Lung Screening Trial Research Team'.
 - Ref 29: issued 2020 in print (online 2018), as in Crossref.
 - Software without a citable DOI paper (MONAI 1.6.0, PyTorch) is named with versions in the text, not in the reference list.
